@@ -14,6 +14,7 @@
     --white: #fff7e9;
     --dark: #24172e;
     --pink: #d94382;
+    --purple: #76516d;
 }
 
 * {
@@ -22,11 +23,20 @@
 }
 
 body {
-    width: 100vw;
+    width: 100%;
     height: 100dvh;
     overflow: hidden;
     background: #a52b86;
+    color: white;
     font-family: 'Press Start 2P', monospace;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
     color: white;
 }
 
@@ -38,6 +48,8 @@ canvas#sunset {
     image-rendering: pixelated;
     z-index: -2;
 }
+
+/* SCREEN SYSTEM */
 
 .screen {
     position: absolute;
@@ -53,7 +65,7 @@ canvas#sunset {
     display: flex;
 }
 
-/* TITLE */
+/* MAIN MENU */
 
 .title-menu {
     display: flex;
@@ -71,18 +83,12 @@ canvas#sunset {
     margin-bottom: 30px;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-    color: white;
-}
-
 .start-button {
     background: var(--pink);
     border: 4px solid white;
-    padding: 17px 24px;
+    padding: 18px 25px;
     font-size: 11px;
-    min-width: 230px;
+    min-width: 235px;
     box-shadow: 5px 5px 0 #87245f;
 }
 
@@ -102,7 +108,7 @@ button {
     color: var(--gold);
 }
 
-/* FIXED GAME WINDOW */
+/* GENERAL PANELS */
 
 .panel {
     width: min(900px, 96vw);
@@ -118,24 +124,28 @@ button {
 
 .panel-header {
     flex-shrink: 0;
-    text-align: center;
-    border-bottom: 2px solid #76516d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--purple);
     padding-bottom: 12px;
     margin-bottom: 12px;
 }
 
 .panel-title {
     color: var(--gold);
-    font-size: clamp(11px, 1.8vw, 16px);
+    font-size: clamp(10px, 1.8vw, 16px);
+    text-align: center;
     line-height: 1.8;
 }
 
 .back-button {
-    position: absolute;
     background: transparent;
     border: 2px solid white;
-    padding: 8px;
+    padding: 9px;
     font-size: 8px;
+    flex-shrink: 0;
 }
 
 .back-button:hover {
@@ -143,7 +153,157 @@ button {
     color: var(--dark);
 }
 
-/* SAVE PAGE */
+/* ABOUT PAGE */
+
+.about-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.about-year {
+    color: var(--pink);
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+.about-heading {
+    color: var(--gold);
+    font-size: clamp(16px, 3vw, 25px);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-description {
+    font-size: 9px;
+    line-height: 2.5;
+    max-width: 610px;
+    color: #e8d5e2;
+}
+
+.about-divider {
+    width: 70px;
+    border: 0;
+    border-top: 3px solid var(--pink);
+    margin: 28px auto;
+}
+
+.about-footer {
+    color: #c6a4bc;
+    font-size: 8px;
+    line-height: 2.2;
+}
+
+/* SETTINGS */
+
+.settings-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 15px 22px;
+}
+
+.settings-section {
+    margin-bottom: 27px;
+}
+
+.settings-section h3 {
+    font-size: 10px;
+    color: var(--gold);
+    border-bottom: 2px solid var(--purple);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+.setting-row {
+    margin-bottom: 22px;
+}
+
+.setting-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.setting-label {
+    font-size: 8px;
+    color: #f0dce9;
+}
+
+.setting-value {
+    font-size: 8px;
+    color: var(--gold);
+    min-width: 50px;
+    text-align: right;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 7px;
+    appearance: none;
+    background: #76516d;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 15px;
+    height: 21px;
+    background: var(--gold);
+    border: 2px solid white;
+    border-radius: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 18px;
+    background: var(--gold);
+    border: 2px solid white;
+    border-radius: 0;
+}
+
+.setting-hint {
+    font-size: 7px;
+    color: #bda5b9;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+.setting-select {
+    width: 100%;
+    padding: 12px;
+    background: #21172b;
+    color: white;
+    border: 2px solid #8d6380;
+    font-size: 8px;
+    outline: none;
+}
+
+.settings-bottom {
+    flex-shrink: 0;
+    border-top: 2px solid var(--purple);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-status {
+    color: var(--gold);
+    font-size: 7px;
+}
+
+/* SAVE SELECTION */
 
 .save-layout {
     display: grid;
@@ -169,12 +329,13 @@ button {
 .save-slot {
     width: 100%;
     background: #392943;
-    border: 2px solid #76516d;
+    border: 2px solid var(--purple);
     padding: 13px 10px;
     margin-bottom: 9px;
     text-align: left;
     font-size: 8px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .save-slot:hover,
@@ -190,11 +351,11 @@ button {
     margin-top: 5px;
 }
 
-/* EDITOR */
+/* CHARACTER EDITOR */
 
 .editor {
     background: #302238;
-    border: 2px solid #76516d;
+    border: 2px solid var(--purple);
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -207,7 +368,7 @@ button {
     color: var(--gold);
     font-size: 10px;
     padding: 14px;
-    border-bottom: 2px solid #76516d;
+    border-bottom: 2px solid var(--purple);
 }
 
 .page-content {
@@ -236,27 +397,26 @@ button {
     margin-bottom: 9px;
 }
 
-input, select {
+.field input,
+.field select {
     width: 100%;
     padding: 12px 9px;
     color: white;
     background: #21172b;
     border: 2px solid #8d6380;
-    font-family: inherit;
     font-size: 8px;
     outline: none;
     border-radius: 0;
 }
 
-input:focus, select:focus {
+.field input:focus,
+.field select:focus {
     border-color: var(--gold);
 }
 
-select option {
+.field select option {
     background: #21172b;
 }
-
-/* APPEARANCE */
 
 .appearance-layout {
     display: grid;
@@ -280,11 +440,9 @@ select option {
     image-rendering: pixelated;
 }
 
-/* EDITOR FOOTER */
-
 .editor-footer {
     flex-shrink: 0;
-    border-top: 2px solid #76516d;
+    border-top: 2px solid var(--purple);
     padding: 12px;
 }
 
@@ -292,7 +450,6 @@ select option {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    flex-wrap: wrap;
 }
 
 .action-button {
@@ -307,11 +464,19 @@ select option {
     color: var(--pink);
 }
 
+.action-button[hidden] {
+    display: none;
+}
+
 .delete-button {
     background: transparent;
     border: 2px solid #ba607c;
     padding: 10px;
     font-size: 7px;
+}
+
+.delete-button:hover {
+    background: #ba607c;
 }
 
 .page-indicator {
@@ -330,30 +495,33 @@ select option {
 }
 
 .save-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 15px;
+    margin-top: 10px;
 }
 
-/* INTERNAL SCROLLBARS */
+/* SCROLLBARS */
 
 .page-content::-webkit-scrollbar,
-.save-list::-webkit-scrollbar {
+.save-list::-webkit-scrollbar,
+.settings-content::-webkit-scrollbar,
+.about-content::-webkit-scrollbar {
     width: 6px;
 }
 
 .page-content::-webkit-scrollbar-thumb,
-.save-list::-webkit-scrollbar-thumb {
+.save-list::-webkit-scrollbar-thumb,
+.settings-content::-webkit-scrollbar-thumb,
+.about-content::-webkit-scrollbar-thumb {
     background: #a75c8b;
 }
 
 .page-content::-webkit-scrollbar-track,
-.save-list::-webkit-scrollbar-track {
+.save-list::-webkit-scrollbar-track,
+.settings-content::-webkit-scrollbar-track,
+.about-content::-webkit-scrollbar-track {
     background: #21172b;
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
 @media(max-width: 650px) {
     .panel {
@@ -363,19 +531,19 @@ select option {
 
     .save-layout {
         grid-template-columns: 1fr;
-        grid-template-rows: 125px minmax(0, 1fr);
+        grid-template-rows: 115px minmax(0, 1fr);
     }
 
     .save-list {
         display: grid;
-        grid-template-columns: repeat(5, minmax(90px, 1fr));
+        grid-template-columns: repeat(5, minmax(85px, 1fr));
         gap: 7px;
         overflow-x: auto;
         overflow-y: hidden;
     }
 
     .save-slot {
-        min-width: 90px;
+        min-width: 85px;
         height: 85px;
         margin: 0;
     }
@@ -388,20 +556,40 @@ select option {
         height: 130px;
     }
 
-    .back-button {
-        position: static;
-        margin-bottom: 9px;
+    .title-menu {
+        transform: translateY(35px);
+    }
+
+    .settings-content {
+        padding: 12px;
+    }
+}
+
+@media(max-height: 560px) {
+    .panel {
+        height: 96dvh;
+        padding: 8px;
     }
 
     .panel-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
     }
 
-    .panel-title {
-        font-size: 10px;
+    .editor-heading {
+        padding: 8px;
+    }
+
+    .page-content {
+        padding: 9px;
+    }
+
+    .field {
+        margin-bottom: 11px;
+    }
+
+    .preview {
+        height: 110px;
     }
 }
 </style>
@@ -411,10 +599,11 @@ select option {
 
 <canvas id="sunset"></canvas>
 
-<!-- TITLE SCREEN -->
+<!-- MAIN MENU -->
 
 <section class="screen active" id="titleScreen">
     <div class="title-menu">
+
         <h1 class="game-title">MIAMI LAW '86</h1>
 
         <button class="start-button"
@@ -423,20 +612,22 @@ select option {
         </button>
 
         <button class="secondary-button"
-                onclick="alert('Settings coming soon!')">
+                onclick="showScreen('settingsScreen')">
             SETTINGS
         </button>
 
         <button class="secondary-button"
-                onclick="alert('Miami Law 1986')">
+                onclick="showScreen('aboutScreen')">
             ABOUT
         </button>
+
     </div>
 </section>
 
-<!-- SAVE SCREEN -->
+<!-- ABOUT -->
 
-<section class="screen" id="saveScreen">
+<section class="screen" id="aboutScreen">
+
     <div class="panel">
 
         <header class="panel-header">
@@ -444,14 +635,219 @@ select option {
                     onclick="showScreen('titleScreen')">
                 &lt; BACK
             </button>
+
+            <h2 class="panel-title">ABOUT THE GAME</h2>
+
+            <span></span>
+        </header>
+
+        <div class="about-content">
+
+            <div class="about-year">MIAMI, FLORIDA | 1986</div>
+
+            <h1 class="about-heading">MIAMI LAW '86</h1>
+
+            <p class="about-description">
+                Welcome to Miami, 1986.
+
+                <br><br>
+
+                Step into a city defined by ambition, opportunity,
+                power, and crime.
+
+                <br><br>
+
+                Create your own character, establish your background,
+                and begin building your story in a world where
+                every decision can shape your future.
+
+                <br><br>
+
+                Your identity is yours to create.
+                Your story is yours to write.
+            </p>
+
+            <hr class="about-divider">
+
+            <p class="about-footer">
+                MIAMI LAW '86
+                <br><br>
+                A NEW STORY BEGINS HERE.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="screen" id="settingsScreen">
+
+    <div class="panel">
+
+        <header class="panel-header">
+
+            <button class="back-button"
+                    onclick="showScreen('titleScreen')">
+                &lt; BACK
+            </button>
+
+            <h2 class="panel-title">SETTINGS</h2>
+
+            <span></span>
+
+        </header>
+
+        <div class="settings-content">
+
+            <section class="settings-section">
+
+                <h3>AUDIO SETTINGS</h3>
+
+                <div class="setting-row">
+                    <div class="setting-top">
+                        <label class="setting-label" for="masterVolume">
+                            MASTER VOLUME
+                        </label>
+                        <span class="setting-value" id="masterValue">100%</span>
+                    </div>
+
+                    <input type="range" id="masterVolume"
+                           min="0" max="100" value="100">
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-top">
+                        <label class="setting-label" for="musicVolume">
+                            MUSIC VOLUME
+                        </label>
+                        <span class="setting-value" id="musicValue">80%</span>
+                    </div>
+
+                    <input type="range" id="musicVolume"
+                           min="0" max="100" value="80">
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-top">
+                        <label class="setting-label" for="sfxVolume">
+                            SOUND EFFECTS
+                        </label>
+                        <span class="setting-value" id="sfxValue">100%</span>
+                    </div>
+
+                    <input type="range" id="sfxVolume"
+                           min="0" max="100" value="100">
+                </div>
+
+                <p class="setting-hint">
+                    Audio controls will apply when the game audio system is added.
+                </p>
+
+            </section>
+
+            <section class="settings-section">
+
+                <h3>DISPLAY SETTINGS</h3>
+
+                <div class="setting-row">
+
+                    <div class="setting-top">
+                        <label class="setting-label" for="brightness">
+                            BRIGHTNESS
+                        </label>
+
+                        <span class="setting-value" id="brightnessValue">
+                            100%
+                        </span>
+                    </div>
+
+                    <input type="range" id="brightness"
+                           min="50" max="150" value="100">
+
+                    <p class="setting-hint">
+                        Adjust the brightness of the game environment.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="settings-section">
+
+                <h3>GAMEPLAY SETTINGS</h3>
+
+                <div class="setting-row">
+
+                    <div class="setting-top">
+                        <label class="setting-label" for="gore">
+                            BLOOD & GORE
+                        </label>
+                    </div>
+
+                    <select class="setting-select" id="gore">
+                        <option value="0">OFF</option>
+                        <option value="1">LOW</option>
+                        <option value="2" selected>NORMAL</option>
+                        <option value="3">HIGH</option>
+                    </select>
+
+                    <p class="setting-hint">
+                        Controls the intensity of blood and gore effects
+                        when those effects are implemented.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="settings-bottom">
+
+            <span class="settings-status" id="settingsStatus">
+                SETTINGS SAVED
+            </span>
+
+            <button class="action-button" onclick="resetSettings()">
+                RESET DEFAULTS
+            </button>
+
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- SAVE SELECTION AND CHARACTER CREATION -->
+
+<section class="screen" id="saveScreen">
+
+    <div class="panel">
+
+        <header class="panel-header">
+
+            <button class="back-button"
+                    onclick="showScreen('titleScreen')">
+                &lt; BACK
+            </button>
+
             <h2 class="panel-title">SAVE SELECTION</h2>
+
+            <span></span>
+
         </header>
 
         <div class="save-layout">
 
             <div class="save-list">
+
                 <div class="section-label">YOUR SAVES</div>
+
                 <div id="saveSlots"></div>
+
             </div>
 
             <div class="editor">
@@ -468,7 +864,7 @@ select option {
                         <div class="page active" data-page="0">
 
                             <div class="field">
-                                <label>SAVE FILE NAME</label>
+                                <label for="saveName">SAVE FILE NAME</label>
                                 <input id="saveName"
                                        placeholder="My first save"
                                        maxlength="25"
@@ -476,7 +872,7 @@ select option {
                             </div>
 
                             <div class="field">
-                                <label>CHARACTER NAME</label>
+                                <label for="characterName">CHARACTER NAME</label>
                                 <input id="characterName"
                                        placeholder="Enter name"
                                        maxlength="30"
@@ -484,11 +880,12 @@ select option {
                             </div>
 
                             <div class="field">
-                                <label>CHARACTER AGE (24+)</label>
+                                <label for="age">CHARACTER AGE (24+)</label>
                                 <input id="age"
                                        type="number"
                                        min="24"
                                        max="100"
+                                       step="1"
                                        placeholder="24"
                                        required>
                             </div>
@@ -500,7 +897,10 @@ select option {
                         <div class="page" data-page="1">
 
                             <div class="field">
-                                <label>UNIVERSITY ATTENDED</label>
+
+                                <label for="university">
+                                    UNIVERSITY ATTENDED
+                                </label>
 
                                 <select id="university" required>
                                     <option value="">Select university</option>
@@ -516,11 +916,12 @@ select option {
                                     <option>Stanford University</option>
                                     <option>Other</option>
                                 </select>
+
                             </div>
 
                             <p style="font-size:8px;line-height:2.2;color:#d5b8cb;">
                                 Choose the university your character attended.
-                                Your education will become part of their profile.
+                                Their education becomes part of their profile.
                             </p>
 
                         </div>
@@ -532,8 +933,9 @@ select option {
                             <div class="appearance-layout">
 
                                 <div>
+
                                     <div class="field">
-                                        <label>SKIN TONE</label>
+                                        <label for="skin">SKIN TONE</label>
                                         <select id="skin">
                                             <option value="#f1c49b">Light</option>
                                             <option value="#d99b70">Medium</option>
@@ -543,7 +945,7 @@ select option {
                                     </div>
 
                                     <div class="field">
-                                        <label>HAIRSTYLE</label>
+                                        <label for="hair">HAIRSTYLE</label>
                                         <select id="hair">
                                             <option value="short">Short</option>
                                             <option value="long">Long</option>
@@ -553,7 +955,7 @@ select option {
                                     </div>
 
                                     <div class="field">
-                                        <label>OUTFIT</label>
+                                        <label for="outfit">OUTFIT</label>
                                         <select id="outfit">
                                             <option value="#263c68">Blue Suit</option>
                                             <option value="#292929">Black Suit</option>
@@ -562,6 +964,7 @@ select option {
                                             <option value="#397b72">Casual</option>
                                         </select>
                                     </div>
+
                                 </div>
 
                                 <div class="preview">
@@ -622,13 +1025,18 @@ select option {
                 </form>
 
             </div>
+
         </div>
+
     </div>
+
 </section>
 
 <script>
 
-/* BACKGROUND */
+/* =================================
+   PIXEL ART BACKGROUND
+================================= */
 
 const canvas = document.getElementById("sunset");
 const ctx = canvas.getContext("2d");
@@ -637,275 +1045,482 @@ canvas.width = 320;
 canvas.height = 180;
 
 const colors = [
-    [91,35,112],[133,43,132],[180,53,140],
-    [221,69,137],[244,91,123],[255,119,109],
-    [255,150,91],[255,183,91],[255,211,112],
+    [91,35,112],
+    [133,43,132],
+    [180,53,140],
+    [221,69,137],
+    [244,91,123],
+    [255,119,109],
+    [255,150,91],
+    [255,183,91],
+    [255,211,112],
     [255,231,157]
 ];
 
 function getColor(t) {
     const scaled = t * (colors.length - 1);
     const i = Math.floor(scaled);
-    const b = colors[Math.min(i+1,colors.length-1)];
     const a = colors[i];
+    const b = colors[Math.min(i+1, colors.length-1)];
     const f = scaled-i;
-    return a.map((v,n)=>Math.round(v+(b[n]-v)*f));
+
+    return a.map((v,n) => Math.round(v+(b[n]-v)*f));
 }
 
-for(let y=0;y<180;y+=2){
-    for(let x=0;x<320;x+=2){
+for(let y=0;y<180;y+=2) {
+    for(let x=0;x<320;x+=2) {
+
         const variation =
-            Math.sin(x*.17+y*.11)*.012+
+            Math.sin(x*.17+y*.11)*.012 +
             Math.sin(x*.07-y*.19)*.012;
-        ctx.fillStyle=`rgb(${getColor(Math.max(0,Math.min(1,y/180+variation))).join(",")})`;
+
+        const color = getColor(
+            Math.max(0,Math.min(1,y/180+variation))
+        );
+
+        ctx.fillStyle = `rgb(${color.join(",")})`;
         ctx.fillRect(x,y,2,2);
     }
 }
 
+// Unstriped pixel sun
+
 ctx.fillStyle="#fff0a6";
-for(let y=-23;y<=23;y+=2){
-    for(let x=-23;x<=23;x+=2){
-        if(x*x+y*y<=23*23){
+
+for(let y=-23;y<=23;y+=2) {
+    for(let x=-23;x<=23;x+=2) {
+        if(x*x+y*y<=23*23) {
             ctx.fillRect(160+x,66+y,2,2);
         }
     }
 }
 
-/* SCREEN NAVIGATION */
+/* =================================
+   SCREEN NAVIGATION
+================================= */
 
-function showScreen(id){
-    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
     document.getElementById(id).classList.add("active");
-    if(id==="saveScreen") renderSaves();
+
+    if(id === "saveScreen") renderSaves();
 }
 
-/* CHARACTER PREVIEW */
+/* =================================
+   SETTINGS SYSTEM
+================================= */
 
-const avatar=document.getElementById("characterCanvas");
-const av=avatar.getContext("2d");
+const SETTINGS_KEY = "miamiLaw86_settings";
 
-function drawCharacter(){
+const defaultSettings = {
+    masterVolume: 100,
+    musicVolume: 80,
+    sfxVolume: 100,
+    brightness: 100,
+    gore: 2
+};
+
+function loadSettings() {
+    try {
+        const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+        return Object.fromEntries(
+            Object.entries(defaultSettings).map(([key, fallback]) => {
+                const value = Number(stored[key]);
+                return [
+                    key,
+                    Number.isFinite(value)
+                        ? Math.max(
+                            key === "brightness" ? 50 : 0,
+                            Math.min(
+                                key === "brightness" ? 150 :
+                                key === "gore" ? 3 : 100,
+                                value
+                            )
+                        )
+                        : fallback
+                ];
+            })
+        );
+    } catch {
+        return {...defaultSettings};
+    }
+}
+
+let settings = loadSettings();
+
+function persistSettings() {
+    try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        document.getElementById("settingsStatus").textContent = "SETTINGS SAVED";
+    } catch {
+        document.getElementById("settingsStatus").textContent = "SAVE UNAVAILABLE";
+    }
+}
+
+function applySettings() {
+
+    document.getElementById("masterVolume").value = settings.masterVolume;
+    document.getElementById("musicVolume").value = settings.musicVolume;
+    document.getElementById("sfxVolume").value = settings.sfxVolume;
+    document.getElementById("brightness").value = settings.brightness;
+    document.getElementById("gore").value = settings.gore;
+
+    document.getElementById("masterValue").textContent = settings.masterVolume + "%";
+    document.getElementById("musicValue").textContent = settings.musicVolume + "%";
+    document.getElementById("sfxValue").textContent = settings.sfxVolume + "%";
+    document.getElementById("brightnessValue").textContent = settings.brightness + "%";
+
+    // Brightness changes the actual pixel-art environment.
+    canvas.style.filter = `brightness(${settings.brightness / 100})`;
+}
+
+function updateSetting(key, value) {
+
+    settings[key] = Number(value);
+
+    applySettings();
+    persistSettings();
+}
+
+const settingControls = [
+    ["masterVolume","masterVolume"],
+    ["musicVolume","musicVolume"],
+    ["sfxVolume","sfxVolume"],
+    ["brightness","brightness"],
+    ["gore","gore"]
+];
+
+settingControls.forEach(([id,key]) => {
+    document.getElementById(id).addEventListener("input", event => {
+        updateSetting(key,event.target.value);
+    });
+});
+
+function resetSettings() {
+
+    if(!confirm("RESET ALL SETTINGS TO DEFAULTS?")) return;
+
+    settings = {...defaultSettings};
+    applySettings();
+    persistSettings();
+}
+
+applySettings();
+
+/* =================================
+   CHARACTER PREVIEW
+================================= */
+
+const avatar = document.getElementById("characterCanvas");
+const av = avatar.getContext("2d");
+
+function drawCharacter() {
 
     av.clearRect(0,0,25,30);
 
-    const skin=document.getElementById("skin").value;
-    const outfit=document.getElementById("outfit").value;
-    const hair=document.getElementById("hair").value;
+    const skin = document.getElementById("skin").value;
+    const outfit = document.getElementById("outfit").value;
+    const hair = document.getElementById("hair").value;
 
-    av.fillStyle=outfit;
+    // Body
+    av.fillStyle = outfit;
     av.fillRect(5,18,15,12);
     av.fillRect(3,21,3,8);
     av.fillRect(19,21,3,8);
 
-    av.fillStyle=skin;
+    // Neck and face
+    av.fillStyle = skin;
     av.fillRect(10,15,5,5);
     av.fillRect(6,6,13,11);
     av.fillRect(8,4,9,14);
 
-    av.fillStyle="#38251e";
+    // Hair
+    av.fillStyle = "#38251e";
 
-    if(hair==="long"){
+    if(hair === "long") {
         av.fillRect(5,5,3,15);
         av.fillRect(17,5,3,15);
         av.fillRect(7,3,11,4);
-    }else if(hair==="buzz"){
+    } else if(hair === "buzz") {
         av.fillRect(7,3,11,3);
         av.fillRect(6,5,2,3);
         av.fillRect(17,5,2,3);
-    }else if(hair==="curly"){
+    } else if(hair === "curly") {
         av.fillRect(5,4,4,5);
         av.fillRect(8,2,5,5);
         av.fillRect(13,3,5,5);
         av.fillRect(17,5,3,4);
-    }else{
+    } else {
         av.fillRect(7,3,11,4);
         av.fillRect(6,5,2,3);
     }
 
+    // Eyes and mouth
     av.fillStyle="#24172e";
     av.fillRect(9,10,2,2);
     av.fillRect(15,10,2,2);
     av.fillRect(11,15,3,1);
 }
 
-["skin","hair","outfit"].forEach(id=>{
+["skin","hair","outfit"].forEach(id => {
     document.getElementById(id).addEventListener("change",drawCharacter);
 });
 
 drawCharacter();
 
-/* SAVE SYSTEM */
+/* =================================
+   SAVE SYSTEM
+================================= */
 
-const STORAGE_KEY="miamiLaw86_saves";
+const STORAGE_KEY = "miamiLaw86_saves";
 
-let saves=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+function loadSaves() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
 
-if(!Array.isArray(saves)||saves.length!==5){
-    saves=Array(5).fill(null);
+        if(!Array.isArray(data)) return Array(5).fill(null);
+
+        return Array.from({length:5},(_,i) => {
+            const save = data[i];
+
+            if(!save || typeof save !== "object") return null;
+
+            return {
+                saveName: String(save.saveName || ""),
+                characterName: String(save.characterName || ""),
+                age: Number(save.age),
+                university: String(save.university || ""),
+                skin: save.skin || "#f1c49b",
+                hair: save.hair || "short",
+                outfit: save.outfit || "#263c68"
+            };
+        });
+    } catch {
+        return Array(5).fill(null);
+    }
 }
 
-let selectedSlot=0;
-let currentPage=0;
+let saves = loadSaves();
+let selectedSlot = 0;
+let currentPage = 0;
 
-function persist(){
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(saves));
+function persistSaves() {
+    try {
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(saves));
+        return true;
+    } catch {
+        return false;
+    }
 }
 
-function renderSaves(){
+function renderSaves() {
 
-    const container=document.getElementById("saveSlots");
-    container.innerHTML="";
+    const container = document.getElementById("saveSlots");
+    container.innerHTML = "";
 
-    saves.forEach((save,index)=>{
+    saves.forEach((save,index) => {
 
-        const button=document.createElement("button");
+        const button = document.createElement("button");
 
-        button.className="save-slot"+
-            (selectedSlot===index?" selected":"");
+        button.className = "save-slot" +
+            (selectedSlot === index ? " selected" : "");
 
-        button.innerHTML=`
-            SAVE SLOT 0${index+1}
-            <span class="slot-subtitle">
-                ${save?escapeHTML(save.saveName)+" | "+escapeHTML(save.characterName):"EMPTY SLOT"}
-            </span>
-        `;
+        const title = document.createElement("span");
+        title.textContent = `SAVE SLOT 0${index+1}`;
 
-        button.onclick=()=>selectSlot(index);
+        const subtitle = document.createElement("span");
+        subtitle.className = "slot-subtitle";
+        subtitle.textContent = save
+            ? `${save.saveName} | ${save.characterName}`
+            : "EMPTY SLOT";
+
+        button.append(title,subtitle);
+        button.onclick = () => selectSlot(index);
+
         container.appendChild(button);
     });
 }
 
-function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,char=>({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[char]);
-}
+function selectSlot(index) {
 
-function selectSlot(index){
+    selectedSlot = index;
 
-    selectedSlot=index;
-    const save=saves[index];
+    const save = saves[index];
 
-    document.getElementById("saveName").value=save?.saveName||"";
-    document.getElementById("characterName").value=save?.characterName||"";
-    document.getElementById("age").value=save?.age||"";
-    document.getElementById("university").value=save?.university||"";
-    document.getElementById("skin").value=save?.skin||"#f1c49b";
-    document.getElementById("hair").value=save?.hair||"short";
-    document.getElementById("outfit").value=save?.outfit||"#263c68";
+    document.getElementById("saveName").value = save?.saveName || "";
+    document.getElementById("characterName").value = save?.characterName || "";
+    document.getElementById("age").value = save?.age || "";
+    document.getElementById("university").value = save?.university || "";
+    document.getElementById("skin").value = save?.skin || "#f1c49b";
+    document.getElementById("hair").value = save?.hair || "short";
+    document.getElementById("outfit").value = save?.outfit || "#263c68";
 
-    currentPage=0;
+    currentPage = 0;
+
     showPage();
-    renderSaves();
     drawCharacter();
+    renderSaves();
 
-    document.getElementById("message").textContent="";
+    document.getElementById("message").textContent = "";
 }
 
-/* PAGE NAVIGATION */
+/* =================================
+   CHARACTER CREATION PAGES
+================================= */
 
-function showPage(){
+function showPage() {
 
-    document.querySelectorAll(".page").forEach((page,index)=>{
-        page.classList.toggle("active",index===currentPage);
+    document.querySelectorAll(".page").forEach((page,index) => {
+        page.classList.toggle("active",index === currentPage);
     });
 
-    document.getElementById("prevButton").style.visibility=
-        currentPage===0?"hidden":"visible";
+    document.getElementById("prevButton").style.visibility =
+        currentPage === 0 ? "hidden" : "visible";
 
-    document.getElementById("nextButton").hidden=currentPage===2;
-    document.getElementById("saveButton").hidden=currentPage!==2;
+    document.getElementById("nextButton").hidden = currentPage === 2;
+    document.getElementById("saveButton").hidden = currentPage !== 2;
 
-    document.getElementById("pageIndicator").textContent=
+    document.getElementById("pageIndicator").textContent =
         `PAGE ${currentPage+1} / 3`;
 
-    document.getElementById("message").textContent="";
+    document.getElementById("message").textContent = "";
 
-    document.querySelector(".page-content").scrollTop=0;
+    document.querySelector(".page-content").scrollTop = 0;
 }
 
-function validatePage(){
+function validatePage() {
 
-    const fields=[
+    const fields = [
         ["saveName","characterName","age"],
         ["university"],
         ["skin","hair","outfit"]
     ];
 
-    for(const id of fields[currentPage]){
-        const field=document.getElementById(id);
+    for(const id of fields[currentPage]) {
 
-        if(!field.checkValidity()){
+        const field = document.getElementById(id);
+
+        if(!field.checkValidity()) {
             field.reportValidity();
+            return false;
+        }
+
+        if(field.tagName === "INPUT" && !field.value.trim()) {
+            field.focus();
             return false;
         }
     }
 
-    if(currentPage===0){
-        const age=Number(document.getElementById("age").value);
-        if(!Number.isInteger(age)||age<24||age>100){
-            document.getElementById("age").reportValidity();
+    if(currentPage === 0) {
+        const age = Number(document.getElementById("age").value);
+
+        if(!Number.isInteger(age) || age < 24 || age > 100) {
+            document.getElementById("age").focus();
             return false;
         }
+    }
+
+    if(currentPage === 0 &&
+       (!document.getElementById("saveName").value.trim() ||
+        !document.getElementById("characterName").value.trim())) {
+        return false;
     }
 
     return true;
 }
 
-function changePage(direction){
+function changePage(direction) {
 
-    if(direction>0&&!validatePage())return;
+    if(direction > 0 && !validatePage()) return;
 
-    currentPage=Math.max(0,Math.min(2,currentPage+direction));
+    currentPage = Math.max(0,Math.min(2,currentPage+direction));
+
     showPage();
 }
 
-/* SAVE CHARACTER */
+/* =================================
+   SAVE CHARACTER
+================================= */
 
-document.getElementById("characterForm").addEventListener("submit",event=>{
+document.getElementById("characterForm").addEventListener("submit",event => {
 
     event.preventDefault();
 
-    if(currentPage!==2||!validatePage())return;
+    if(currentPage !== 2 || !validatePage()) return;
 
-    const character={
-        saveName:document.getElementById("saveName").value.trim(),
-        characterName:document.getElementById("characterName").value.trim(),
-        age:Number(document.getElementById("age").value),
-        university:document.getElementById("university").value,
-        skin:document.getElementById("skin").value,
-        hair:document.getElementById("hair").value,
-        outfit:document.getElementById("outfit").value
+    const character = {
+
+        saveName: document.getElementById("saveName").value.trim(),
+
+        characterName: document.getElementById("characterName").value.trim(),
+
+        age: Number(document.getElementById("age").value),
+
+        university: document.getElementById("university").value,
+
+        skin: document.getElementById("skin").value,
+
+        hair: document.getElementById("hair").value,
+
+        outfit: document.getElementById("outfit").value
     };
 
-    if(!character.saveName||!character.characterName){
-        document.getElementById("message").textContent="COMPLETE ALL FIELDS.";
+    if(character.age < 24 || character.age > 100) {
+        document.getElementById("message").textContent =
+            "CHARACTER MUST BE 24 OR OLDER.";
         return;
     }
 
-    saves[selectedSlot]=character;
-    persist();
+    saves[selectedSlot] = character;
+
+    if(!persistSaves()) {
+        document.getElementById("message").textContent =
+            "SAVE FAILED. STORAGE MAY BE FULL.";
+        return;
+    }
+
     renderSaves();
 
-    document.getElementById("message").textContent="CHARACTER SAVED SUCCESSFULLY.";
+    document.getElementById("message").textContent =
+        "CHARACTER SAVED SUCCESSFULLY.";
 });
 
-/* DELETE SAVE */
+/* =================================
+   DELETE SAVE
+================================= */
 
-function deleteSave(){
+function deleteSave() {
 
-    if(!saves[selectedSlot]){
-        document.getElementById("message").textContent="SLOT IS EMPTY.";
+    if(!saves[selectedSlot]) {
+        document.getElementById("message").textContent =
+            "THIS SLOT IS EMPTY.";
         return;
     }
 
-    if(!confirm("DELETE THIS SAVE FILE?"))return;
+    if(!confirm("DELETE THIS CHARACTER AND SAVE FILE?")) return;
 
-    saves[selectedSlot]=null;
-    persist();
+    const previous = saves[selectedSlot];
+
+    saves[selectedSlot] = null;
+
+    if(!persistSaves()) {
+        saves[selectedSlot] = previous;
+        document.getElementById("message").textContent =
+            "DELETE FAILED. STORAGE UNAVAILABLE.";
+        return;
+    }
+
     selectSlot(selectedSlot);
-    document.getElementById("message").textContent="SAVE DELETED.";
+
+    document.getElementById("message").textContent =
+        "SAVE DELETED.";
 }
+
+/* INITIALIZE */
 
 selectSlot(0);
 
