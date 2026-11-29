@@ -19,7 +19,7 @@ body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    background: #f05287;
+    background: #a52b86;
 }
 
 canvas {
@@ -49,64 +49,90 @@ canvas {
 <body>
 
 <canvas id="sunset"></canvas>
-
 <div class="title">MIAMI LAW '86</div>
 
 <script>
 const canvas = document.getElementById("sunset");
 const ctx = canvas.getContext("2d");
 
-const W = 160;
-const H = 90;
+const W = 320;
+const H = 180;
 
 canvas.width = W;
 canvas.height = H;
 
-const bands = [
-    "#76276f",
-    "#a52b86",
-    "#d33b91",
-    "#f05287",
-    "#ff766e",
-    "#ff985c",
-    "#ffb956",
-    "#ffda75",
-    "#ffe9a1"
+// Miami sunset palette
+const colors = [
+    [91, 35, 112],
+    [133, 43, 132],
+    [180, 53, 140],
+    [221, 69, 137],
+    [244, 91, 123],
+    [255, 119, 109],
+    [255, 150, 91],
+    [255, 183, 91],
+    [255, 211, 112],
+    [255, 231, 157]
 ];
 
-// Draw pixel sunset
-for (let y = 0; y < H; y++) {
-    const band = Math.floor(y / 10);
-    ctx.fillStyle = bands[Math.min(band, bands.length - 1)];
-    ctx.fillRect(0, y, W, 1);
+function getColor(t) {
+    const scaled = t * (colors.length - 1);
+    const index = Math.floor(scaled);
+    const blend = scaled - index;
+
+    const a = colors[index];
+    const b = colors[Math.min(index + 1, colors.length - 1)];
+
+    return a.map((v, i) =>
+        Math.round(v + (b[i] - v) * blend)
+    );
 }
 
-// Draw small striped pixel sun
-const sunX = 80;
-const sunY = 30;
-const radius = 7;
+// Draw detailed pixel sky
+const pixelSize = 2;
 
-for (let y = -radius; y <= radius; y++) {
-    for (let x = -radius; x <= radius; x++) {
+for (let y = 0; y < H; y += pixelSize) {
+    for (let x = 0; x < W; x += pixelSize) {
 
-        const distance = x * x + y * y;
+        let gradient = y / H;
 
-        if (distance <= radius * radius) {
+        // Small pixel clusters add variation
+        let variation =
+            Math.sin(x * 0.17 + y * 0.11) * 0.012 +
+            Math.sin(x * 0.07 - y * 0.19) * 0.012;
 
-            // Horizontal sunset cutouts
-            if (y === 2 || y === 4 || y === 5) continue;
+        let color = getColor(
+            Math.max(0, Math.min(1, gradient + variation))
+        );
 
-            ctx.fillStyle = "#fff0a6";
-            ctx.fillRect(sunX + x, sunY + y, 1, 1);
+        ctx.fillStyle = `rgb(${color.join(",")})`;
+        ctx.fillRect(x, y, pixelSize, pixelSize);
+    }
+}
+
+// Draw a complete symmetrical pixel sun
+const sunX = 160;
+const sunY = 66;
+const sunRadius = 23;
+
+ctx.fillStyle = "#fff0a6";
+
+// Pixelated circular silhouette
+for (let y = -sunRadius; y <= sunRadius; y += 2) {
+    for (let x = -sunRadius; x <= sunRadius; x += 2) {
+
+        if (x * x + y * y <= sunRadius * sunRadius) {
+            ctx.fillRect(sunX + x, sunY + y, 2, 2);
         }
     }
 }
 
-// Pixel sun outline
-ctx.fillStyle = "#ffdc82";
-ctx.fillRect(sunX - 6, sunY - 8, 12, 1);
-ctx.fillRect(sunX - 8, sunY - 6, 1, 12);
-ctx.fillRect(sunX + 7, sunY - 6, 1, 12);
+// Horizontal cutouts for retro sunset styling
+ctx.fillStyle = "#ff9c70";
+
+ctx.fillRect(sunX - 21, sunY + 5, 42, 3);
+ctx.fillRect(sunX - 18, sunY + 11, 36, 3);
+ctx.fillRect(sunX - 13, sunY + 17, 26, 3);
 
 </script>
 
