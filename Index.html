@@ -1,1 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miami Law '86</title>
+<style>
+  body {
+    background: #120624;
+    color: #fff;
+    font-family: monospace;
+    padding: 16px;
+    max-width: 480px;
+    margin: auto;
+  }
+  h1 { color: #ff2a85; text-shadow: 2px 2px #00f0ff; text-align: center; }
+  .box { background: #1d0c38; border: 2px solid #00f0ff; padding: 14px; margin-top: 12px; }
+  input { width: 92%; padding: 10px; background: #090314; color: #ffd700; border: 2px solid #ff2a85; font-size: 16px; }
+  button {
+    width: 100%; padding: 12px; margin-top: 10px;
+    background: #ff2a85; color: #fff; border: 2px solid #fff;
+    font-family: monospace; font-size: 15px; font-weight: bold; cursor: pointer;
+  }
+  .cyan { background: #008b99; border-color: #00f0ff; }
+  .gold { background: #b8860b; border-color: #ffd700; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
 
+<h1>MIAMI LAW '86</h1>
+<p style="text-align:center;color:#00f0ff;">SOUTH BEACH • 1986</p>
+
+<div id="setup" class="box">
+  <p>1. YOUR LAWYER NAME:</p>
+  <input id="nameIn" value="RICO VEGA">
+  <p>2. PICK YOUR LAW FIRM:</p>
+  <button onclick="start('1★ Brickell Storefront', 1500, 'Junior Associate')">1★ BRICKELL STOREFRONT (Easy Climb)</button>
+  <button class="cyan" onclick="start('3★ Bayfront Partners', 5000, 'Associate')">3★ BAYFRONT PARTNERS (Balanced)</button>
+  <button class="gold" onclick="start('5★ Sterling & Vance', 12000, '1st Year Associate')">5★ STERLING & VANCE (Elite / Hard)</button>
+  <button onclick="start('OWN', 4000, 'Managing Partner')">★ START YOUR OWN FIRM</button>
+</div>
+
+<div id="office" class="box hidden">
+  <h2 style="color:#ffd700;" id="pName"></h2>
+  <p id="pFirm" style="color:#00f0ff;"></p>
+  <p>CASH: <span style="color:#00ff88;" id="pCash"></span></p>
+  <p>FBI HEAT: <span style="color:#ff3b3b;">☆☆☆☆☆</span></p>
+  <button class="cyan" onclick="alert('Courtroom & Cases coming in Update 2!')">VIEW CASES (COMING NEXT)</button>
+  <button onclick="location.reload()">CHANGE FIRM / RESET</button>
+</div>
+
+<script>
+function start(firm, cash, rank) {
+  let name = document.getElementById('nameIn').value || 'RICO VEGA';
+  if (firm === 'OWN') firm = name + ' Law Group';
+  document.getElementById('pName').innerText = name + ' (' + rank + ')';
+  document.getElementById('pFirm').innerText = 'FIRM: ' + firm;
+  document.getElementById('pCash').innerText = '$' + cash.toLocaleString();
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('office').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
