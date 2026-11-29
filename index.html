@@ -1,292 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Miami Law '86</title>
-<link href="https://googleapis.com" rel="stylesheet">
+
 <style>
-  * { box-sizing: border-box; image-rendering: pixelated; user-select: none; }
-  html, body {
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     width: 100%;
-    height: 100%;
-    background: #070112;
-    color: #fff;
-    font-family: 'Press Start 2P', monospace;
+    height: 100vh;
+    background: #ffffff;
     display: flex;
-    align-items: center;
     justify-content: center;
-    overflow: hidden;
-  }
-  /* 16-Bit Widescreen Arcade Frame */
-  #arcade {
-    width: 98vw;
-    max-width: 840px;
-    height: 94vh;
-    max-height: 440px;
-    background: #14062b;
-    border: 4px solid #00f0ff;
-    box-shadow: 0 0 0 4px #ff2a85, 0 0 28px rgba(255, 42, 133, 0.5);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-  }
-  /* Subtle 16-Bit CRT Scanlines */
-  #arcade::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.16) 0px,
-      rgba(0, 0, 0, 0.16) 2px,
-      transparent 2px,
-      transparent 4px
-    );
-    pointer-events: none;
-    z-index: 10;
-  }
-  /* Top South Beach Header */
-  .topbar {
-    height: 64px;
-    background: linear-gradient(180deg, #170436 0%, #5c1258 60%, #ff5e3a 100%);
-    border-bottom: 4px solid #00f0ff;
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 14px;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .title-wrap h1 {
-    margin: 0;
-    font-size: 18px;
-    color: #ff2a85;
-    text-shadow: 3px 3px 0 #00f0ff, -2px -2px 0 #090214;
-  }
-  .title-wrap span {
-    font-size: 8px;
-    color: #ffd700;
-    text-shadow: 1px 1px 0 #000;
-  }
-  /* Main Landscape Split Grid */
-  .main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 10px;
-    padding: 10px;
     overflow: hidden;
-  }
-  .col {
-    background: #0c031c;
-    border: 3px solid #ff2a85;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-y: auto;
-  }
-  .col.cyan-box { border-color: #00f0ff; }
-  label { display: block; font-size: 9px; color: #00f0ff; margin-bottom: 6px; }
-  input {
-    width: 100%;
-    padding: 9px;
-    background: #170833;
-    border: 3px solid #ffd700;
-    color: #ffd700;
+}
+
+.title {
     font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-    outline: none;
-  }
-  .btn {
-    width: 100%;
-    padding: 9px 8px;
-    margin-bottom: 7px;
-    background: #ff2a85;
-    color: #fff;
-    border: 3px solid #fff;
-    box-shadow: 3px 3px 0 #000;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
-    line-height: 1.4;
-    cursor: pointer;
-    text-align: left;
-  }
-  .btn:last-child { margin-bottom: 0; }
-  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
-  .btn span { display: block; font-size: 7px; color: #ffe6f2; margin-top: 2px; }
-  .btn.cyan { background: #007a8a; border-color: #00f0ff; }
-  .btn.gold { background: #9e6b00; border-color: #ffd700; }
-  .btn.green { background: #007d47; border-color: #00ff88; }
-  .stat-line { font-size: 9px; line-height: 1.9; }
-  .hidden { display: none !important; }
-  /* Rotate Hint if held vertical */
-  #rotateHint {
-    display: none;
-    position: absolute;
-    inset: 0;
-    background: rgba(7, 1, 18, 0.94);
-    z-index: 20;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    font-size: clamp(18px, 4vw, 38px);
+    color: #000000;
     text-align: center;
-    padding: 20px;
-    font-size: 11px;
-    line-height: 1.8;
-    color: #00f0ff;
-  }
-  @media (orientation: portrait) {
-    #rotateHint { display: flex; }
-  }
+    white-space: nowrap;
+    image-rendering: pixelated;
+}
 </style>
 </head>
+
 <body>
-
-<div id="arcade">
-  <!-- Portrait Warning Overlay -->
-  <div id="rotateHint">
-    <div style="font-size:24px;margin-bottom:12px;">↻</div>
-    <div style="color:#ff2a85;margin-bottom:8px;">ROTATE PHONE TO LANDSCAPE</div>
-    <div>MIAMI LAW '86 PLAYS IN 16-BIT WIDESCREEN</div>
-  </div>
-
-  <!-- 16-Bit Header Banner -->
-  <div class="topbar">
-    <div class="title-wrap">
-      <h1>MIAMI LAW '86</h1>
-      <span>SOUTH BEACH • 1986 ARCADE EDITION</span>
-    </div>
-    <!-- Mini 16-Bit Sunset & Palm Pixel Art -->
-    <svg width="130" height="48" viewBox="0 0 65 24" shape-rendering="crispEdges">
-      <rect x="24" y="2" width="16" height="11" fill="#ffd700"/>
-      <rect x="24" y="7" width="16" height="1" fill="#ff5e3a"/>
-      <rect x="24" y="10" width="16" height="2" fill="#ff5e3a"/>
-      <rect x="0" y="14" width="65" height="10" fill="#12042b"/>
-      <rect x="0" y="14" width="65" height="1" fill="#00f0ff"/>
-      <rect x="0" y="18" width="65" height="1" fill="#ff2a85"/>
-      <rect x="0" y="22" width="65" height="1" fill="#00f0ff"/>
-      <rect x="8" y="6" width="2" height="8" fill="#070112"/>
-      <rect x="4" y="4" width="10" height="2" fill="#070112"/>
-      <rect x="54" y="6" width="2" height="8" fill="#070112"/>
-      <rect x="50" y="4" width="10" height="2" fill="#070112"/>
-    </svg>
-  </div>
-
-  <!-- LANDSCAPE SETUP SCREEN -->
-  <div id="setup" class="main">
-    <!-- Left Column: Lawyer Preview & Name -->
-    <div class="col">
-      <div>
-        <label>1. YOUR LAWYER NAME:</label>
-        <input id="nameIn" maxlength="16" value="RICO VEGA" oninput="updatePreview()">
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;background:#170833;border:2px solid #00f0ff;padding:8px;">
-        <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" style="border:2px solid #ff2a85;background:#240b4c;flex-shrink:0;">
-          <rect x="5" y="1" width="6" height="2" fill="#3b200d"/>
-          <rect x="5" y="3" width="6" height="4" fill="#f1c27d"/>
-          <rect x="5" y="4" width="6" height="1" fill="#00f0ff"/>
-          <rect x="3" y="7" width="10" height="8" fill="#f4f4f8"/>
-          <rect x="7" y="7" width="2" height="6" fill="#ff2a85"/>
-          <rect x="11" y="11" width="2" height="1" fill="#ffd700"/>
-        </svg>
-        <div style="font-size:8px;line-height:1.7;">
-          <div style="color:#ffd700;" id="prevName">RICO VEGA</div>
-          <div style="color:#00f0ff;">BAR LICENSE: '86</div>
-          <div style="color:#00ff88;">READY FOR COURT</div>
-        </div>
-      </div>
-      <div style="font-size:7px;color:#aaa;line-height:1.6;">
-        * TIP: 5★ FIRMS PAY BIG BUT PARTNER CLIMB IS BRUTAL.
-      </div>
-    </div>
-
-    <!-- Right Column: Firm Selection -->
-    <div class="col cyan-box">
-      <label>2. CHOOSE CAREER PATH:</label>
-      <button class="btn" onclick="start('1★ Brickell Storefront', 1500, 'Junior Assoc.')">
-        1★ STOREFRONT FIRM
-        <span>Easy rank-up • Low petty crime pay</span>
-      </button>
-      <button class="btn cyan" onclick="start('3★ Bayfront Partners', 5000, 'Associate')">
-        3★ BAYFRONT PARTNERS
-        <span>Balanced pay • Mid-tier cases</span>
-      </button>
-      <button class="btn gold" onclick="start('5★ Sterling & Vance', 12000, '1st Yr Assoc.')">
-        5★ STERLING & VANCE
-        <span>Huge payouts • Brutal partner grind</span>
-      </button>
-      <button class="btn green" onclick="start('OWN', 4000, 'Managing Partner')">
-        ★ START YOUR OWN FIRM
-        <span>Hire 1-5★ staff • Full control</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- LANDSCAPE OFFICE HUB -->
-  <div id="office" class="main hidden">
-    <!-- Left Column: Lawyer Card & Stats -->
-    <div class="col">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" style="border:3px solid #00f0ff;background:#240b4c;flex-shrink:0;">
-          <rect x="5" y="1" width="6" height="2" fill="#3b200d"/>
-          <rect x="5" y="3" width="6" height="4" fill="#f1c27d"/>
-          <rect x="5" y="4" width="6" height="1" fill="#00f0ff"/>
-          <rect x="3" y="7" width="10" height="8" fill="#f4f4f8"/>
-          <rect x="7" y="7" width="2" height="6" fill="#ff2a85"/>
-          <rect x="11" y="11" width="2" height="1" fill="#ffd700"/>
-        </svg>
-        <div style="font-size:9px;line-height:1.6;">
-          <div style="color:#ffd700;" id="pName"></div>
-          <div style="color:#00f0ff;" id="pRank"></div>
-        </div>
-      </div>
-      <div class="stat-line">
-        <div>FIRM: <span style="color:#00f0ff;" id="pFirm"></span></div>
-        <div>CASH: <span style="color:#00ff88;" id="pCash"></span></div>
-        <div>WANTED: <span style="color:#ff3b3b;">☆☆☆☆☆</span></div>
-      </div>
-    </div>
-
-    <!-- Right Column: Office Actions -->
-    <div class="col cyan-box">
-      <label>OFFICE TERMINAL • 1986</label>
-      <button class="btn cyan" onclick="beep(660);alert('Part 2: Cases, 5★ Secretaries & Courtroom next!')">
-        ▶ VIEW CASE DOCKET
-        <span>Coming in Part 2</span>
-      </button>
-      <button class="btn gold" onclick="beep(660);alert('Part 2: Hire 1-5★ Secretaries & Staff next!')">
-        ★ HIRE FIRM STAFF
-        <span>Coming in Part 2</span>
-      </button>
-      <button class="btn" onclick="beep(300);location.reload()">
-        ◀ CHANGE FIRM / RESET
-      </button>
-    </div>
-  </div>
-</div>
-
-<script>
-function beep(f) {
-  try {
-    const c = new (window.AudioContext || window.webkitAudioContext)();
-    const o = c.createOscillator(), g = c.createGain();
-    o.type = 'square'; o.frequency.value = f;
-    g.gain.setValueAtTime(0.08, c.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.12);
-    o.connect(g); g.connect(c.destination);
-    o.start(); o.stop(c.currentTime + 0.12);
-  } catch(e) {}
-}
-
-function updatePreview() {
-  const val = document.getElementById('nameIn').value.trim() || 'RICO VEGA';
-  document.getElementById('prevName').innerText = val.toUpperCase();
-}
-
-function start(firm, cash, rank) {
-  beep(520);
+    <div class="title">MIAMI LAW '86</div>
+</body>
+</html>
