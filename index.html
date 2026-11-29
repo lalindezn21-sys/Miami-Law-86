@@ -1,1530 +1,978 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miami Law '86</title>
-
+<title>NEON JUSTICE '86 — South Beach Law</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-:root {
-    --gold: #ffdc82;
-    --white: #fff7e9;
-    --dark: #24172e;
-    --pink: #d94382;
-    --purple: #76516d;
-}
+  :root {
+    --neon-pink: #ff2d95;
+    --neon-cyan: #00f7ff;
+    --neon-purple: #b14eff;
+    --pastel-pink: #ffb6c1;
+    --pastel-mint: #98ffb3;
+    --pastel-yellow: #fff59d;
+    --deep-navy: #0a0a2e;
+    --miami-teal: #00c9a7;
+    --gold: #ffd700;
+    --danger: #ff3b3b;
+  }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; image-rendering: pixelated; }
 
-body {
-    width: 100%;
-    height: 100dvh;
-    overflow: hidden;
-    background: #a52b86;
-    color: white;
+  body {
+    background: linear-gradient(180deg, #0a0a2e 0%, #1a0a3e 40%, #2a1050 100%);
+    color: #fff;
     font-family: 'Press Start 2P', monospace;
-}
-
-button, input, select {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-    color: white;
-}
-
-canvas#sunset {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-    z-index: -2;
-}
-
-/* SCREEN SYSTEM */
-
-.screen {
-    position: absolute;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    overflow: hidden;
-}
-
-.screen.active {
-    display: flex;
-}
-
-/* MAIN MENU */
-
-.title-menu {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 23px;
-    transform: translateY(55px);
-}
-
-.game-title {
-    font-size: clamp(15px, 4vw, 36px);
-    text-align: center;
-    white-space: nowrap;
-    text-shadow: 4px 4px #87245f;
-    margin-bottom: 30px;
-}
-
-.start-button {
-    background: var(--pink);
-    border: 4px solid white;
-    padding: 18px 25px;
-    font-size: 11px;
-    min-width: 235px;
-    box-shadow: 5px 5px 0 #87245f;
-}
-
-.start-button:hover {
-    background: white;
-    color: var(--pink);
-}
-
-.secondary-button {
-    background: transparent;
-    border: none;
-    font-size: 9px;
-    padding: 8px;
-}
-
-.secondary-button:hover {
-    color: var(--gold);
-}
-
-/* GENERAL PANELS */
-
-.panel {
-    width: min(900px, 96vw);
-    height: min(610px, 92dvh);
-    background: rgba(36, 23, 46, .96);
-    border: 4px solid var(--white);
-    box-shadow: 7px 7px 0 rgba(65, 23, 69, .7);
-    display: flex;
-    flex-direction: column;
-    padding: 16px;
-    overflow: hidden;
-}
-
-.panel-header {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 2px solid var(--purple);
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-}
-
-.panel-title {
-    color: var(--gold);
-    font-size: clamp(10px, 1.8vw, 16px);
-    text-align: center;
-    line-height: 1.8;
-}
-
-.back-button {
-    background: transparent;
-    border: 2px solid white;
-    padding: 9px;
-    font-size: 8px;
-    flex-shrink: 0;
-}
-
-.back-button:hover {
-    background: white;
-    color: var(--dark);
-}
-
-/* ABOUT PAGE */
-
-.about-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-}
-
-.about-year {
-    color: var(--pink);
-    font-size: 11px;
-    margin-bottom: 22px;
-}
-
-.about-heading {
-    color: var(--gold);
-    font-size: clamp(16px, 3vw, 25px);
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.about-description {
-    font-size: 9px;
-    line-height: 2.5;
-    max-width: 610px;
-    color: #e8d5e2;
-}
-
-.about-divider {
-    width: 70px;
-    border: 0;
-    border-top: 3px solid var(--pink);
-    margin: 28px auto;
-}
-
-.about-footer {
-    color: #c6a4bc;
-    font-size: 8px;
-    line-height: 2.2;
-}
-
-/* SETTINGS */
-
-.settings-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 15px 22px;
-}
-
-.settings-section {
-    margin-bottom: 27px;
-}
-
-.settings-section h3 {
     font-size: 10px;
-    color: var(--gold);
-    border-bottom: 2px solid var(--purple);
-    padding-bottom: 12px;
-    margin-bottom: 18px;
-}
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-.setting-row {
-    margin-bottom: 22px;
-}
-
-.setting-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.setting-label {
-    font-size: 8px;
-    color: #f0dce9;
-}
-
-.setting-value {
-    font-size: 8px;
-    color: var(--gold);
-    min-width: 50px;
-    text-align: right;
-}
-
-input[type="range"] {
-    width: 100%;
-    height: 7px;
-    appearance: none;
-    background: #76516d;
-    outline: none;
-    cursor: pointer;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-    appearance: none;
-    width: 15px;
-    height: 21px;
-    background: var(--gold);
-    border: 2px solid white;
-    border-radius: 0;
-}
-
-input[type="range"]::-moz-range-thumb {
-    width: 12px;
-    height: 18px;
-    background: var(--gold);
-    border: 2px solid white;
-    border-radius: 0;
-}
-
-.setting-hint {
-    font-size: 7px;
-    color: #bda5b9;
-    margin-top: 8px;
-    line-height: 1.8;
-}
-
-.setting-select {
-    width: 100%;
+  #game-container {
+    max-width: 960px;
+    margin: 0 auto;
     padding: 12px;
-    background: #21172b;
-    color: white;
-    border: 2px solid #8d6380;
-    font-size: 8px;
-    outline: none;
-}
+    position: relative;
+  }
 
-.settings-bottom {
-    flex-shrink: 0;
-    border-top: 2px solid var(--purple);
-    padding: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.3s; }
 
-.settings-status {
-    color: var(--gold);
-    font-size: 7px;
-}
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+  @keyframes glow {
+    0%,100% { text-shadow: 0 0 4px var(--neon-cyan), 0 0 8px var(--neon-pink); }
+    50% { text-shadow: 0 0 8px var(--neon-cyan), 0 0 16px var(--neon-pink); }
+  }
 
-/* SAVE SELECTION */
+  h1, h2, h3 { color: var(--neon-cyan); text-shadow: 0 0 6px var(--neon-cyan); }
+  h1 { font-size: 18px; margin-bottom: 16px; animation: glow 2s infinite; }
+  h2 { font-size: 14px; margin: 12px 0; color: var(--neon-pink); }
+  h3 { font-size: 11px; margin: 8px 0; }
 
-.save-layout {
-    display: grid;
-    grid-template-columns: .8fr 1.2fr;
-    gap: 16px;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.save-list {
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 5px;
-}
-
-.section-label {
-    color: var(--gold);
-    font-size: 9px;
-    margin-bottom: 12px;
-}
-
-.save-slot {
-    width: 100%;
-    background: #392943;
-    border: 2px solid var(--purple);
-    padding: 13px 10px;
-    margin-bottom: 9px;
-    text-align: left;
-    font-size: 8px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.save-slot:hover,
-.save-slot.selected {
-    border-color: var(--gold);
-    background: #58334e;
-}
-
-.slot-subtitle {
-    display: block;
-    font-size: 7px;
-    color: #c5a8bc;
-    margin-top: 5px;
-}
-
-/* CHARACTER EDITOR */
-
-.editor {
-    background: #302238;
-    border: 2px solid var(--purple);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.editor-heading {
-    flex-shrink: 0;
-    color: var(--gold);
-    font-size: 10px;
-    padding: 14px;
-    border-bottom: 2px solid var(--purple);
-}
-
-.page-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
+  .panel {
+    background: rgba(10, 10, 46, 0.85);
+    border: 3px solid var(--neon-cyan);
+    box-shadow: 0 0 12px var(--neon-cyan), inset 0 0 20px rgba(0,247,255,0.1);
     padding: 16px;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.field {
-    margin-bottom: 18px;
-}
-
-.field label {
-    display: block;
-    color: #e9c9dd;
-    font-size: 8px;
-    margin-bottom: 9px;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    padding: 12px 9px;
-    color: white;
-    background: #21172b;
-    border: 2px solid #8d6380;
-    font-size: 8px;
-    outline: none;
+    margin-bottom: 12px;
     border-radius: 0;
-}
+  }
 
-.field input:focus,
-.field select:focus {
-    border-color: var(--gold);
-}
+  .panel-pink { border-color: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
+  .panel-gold { border-color: var(--gold); box-shadow: 0 0 12px var(--gold); }
 
-.field select option {
-    background: #21172b;
-}
+  button, .btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    background: var(--deep-navy);
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 10px 14px;
+    margin: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  button:hover, .btn:hover {
+    background: var(--neon-cyan);
+    color: var(--deep-navy);
+    box-shadow: 0 0 12px var(--neon-cyan);
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+  button.danger:hover { background: var(--danger); color: #fff; }
+  button.pink { border-color: var(--neon-pink); color: var(--neon-pink); }
+  button.pink:hover { background: var(--neon-pink); color: #fff; }
+  button.gold { border-color: var(--gold); color: var(--gold); }
 
-.appearance-layout {
-    display: grid;
-    grid-template-columns: 1fr 120px;
-    gap: 12px;
-    align-items: center;
-}
-
-.preview {
-    height: 150px;
-    background: linear-gradient(#d95791, #f39b70);
-    border: 3px solid white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#characterCanvas {
-    width: 100px;
-    height: 120px;
-    image-rendering: pixelated;
-}
-
-.editor-footer {
-    flex-shrink: 0;
-    border-top: 2px solid var(--purple);
-    padding: 12px;
-}
-
-.navigation {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.action-button {
-    background: var(--pink);
-    border: 2px solid white;
-    padding: 12px;
-    font-size: 8px;
-}
-
-.action-button:hover {
-    background: white;
-    color: var(--pink);
-}
-
-.action-button[hidden] {
-    display: none;
-}
-
-.delete-button {
-    background: transparent;
-    border: 2px solid #ba607c;
+  input[type="text"] {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    background: #000;
+    border: 2px solid var(--neon-pink);
+    color: var(--pastel-yellow);
     padding: 10px;
-    font-size: 7px;
-}
+    width: 100%;
+    max-width: 320px;
+  }
 
-.delete-button:hover {
-    background: #ba607c;
-}
-
-.page-indicator {
-    color: var(--gold);
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
     font-size: 8px;
-    text-align: center;
-    margin-top: 12px;
-}
+  }
+  .hud-item {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid var(--miami-teal);
+    padding: 6px 10px;
+    color: var(--pastel-mint);
+  }
+  .hud-item.wanted { border-color: var(--danger); color: var(--danger); }
+  .hud-item.money { border-color: var(--gold); color: var(--gold); }
 
-#message {
-    color: var(--gold);
-    font-size: 7px;
-    line-height: 1.8;
-    margin-top: 9px;
-    min-height: 14px;
-}
+  .stars { color: var(--gold); letter-spacing: 2px; }
 
-.save-actions {
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .case-card, .hire-card, .shop-card {
+    background: rgba(0,0,0,0.6);
+    border: 2px solid var(--neon-purple);
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  .log {
+    background: #000;
+    border: 2px solid #333;
+    padding: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 8px;
+    color: var(--pastel-mint);
     margin-top: 10px;
-}
+  }
+  .log p { margin: 4px 0; border-bottom: 1px solid #222; padding-bottom: 4px; }
 
-/* SCROLLBARS */
+  .progress-bar {
+    background: #222;
+    border: 2px solid #555;
+    height: 14px;
+    margin: 4px 0 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+    transition: width 0.3s;
+  }
 
-.page-content::-webkit-scrollbar,
-.save-list::-webkit-scrollbar,
-.settings-content::-webkit-scrollbar,
-.about-content::-webkit-scrollbar {
-    width: 6px;
-}
+  .title-art {
+    text-align: center;
+    padding: 30px 10px;
+    border: 4px double var(--neon-pink);
+    margin-bottom: 20px;
+    background: rgba(0,0,0,0.5);
+  }
+  .title-art h1 { font-size: 22px; color: var(--neon-pink); }
+  .subtitle { color: var(--neon-cyan); font-size: 9px; margin-top: 8px; }
 
-.page-content::-webkit-scrollbar-thumb,
-.save-list::-webkit-scrollbar-thumb,
-.settings-content::-webkit-scrollbar-thumb,
-.about-content::-webkit-scrollbar-thumb {
-    background: #a75c8b;
-}
+  .pixel-city {
+    height: 40px;
+    background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,247,255,0.15) 20px, rgba(0,247,255,0.15) 22px),
+                linear-gradient(180deg, transparent 60%, rgba(255,45,149,0.2) 100%);
+    margin-bottom: 10px;
+    position: relative;
+  }
 
-.page-content::-webkit-scrollbar-track,
-.save-list::-webkit-scrollbar-track,
-.settings-content::-webkit-scrollbar-track,
-.about-content::-webkit-scrollbar-track {
-    background: #21172b;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 650px) {
-    .panel {
-        height: 94dvh;
-        padding: 10px;
-    }
-
-    .save-layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: 115px minmax(0, 1fr);
-    }
-
-    .save-list {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(85px, 1fr));
-        gap: 7px;
-        overflow-x: auto;
-        overflow-y: hidden;
-    }
-
-    .save-slot {
-        min-width: 85px;
-        height: 85px;
-        margin: 0;
-    }
-
-    .appearance-layout {
-        grid-template-columns: 1fr 95px;
-    }
-
-    .preview {
-        height: 130px;
-    }
-
-    .title-menu {
-        transform: translateY(35px);
-    }
-
-    .settings-content {
-        padding: 12px;
-    }
-}
-
-@media(max-height: 560px) {
-    .panel {
-        height: 96dvh;
-        padding: 8px;
-    }
-
-    .panel-header {
-        margin-bottom: 6px;
-        padding-bottom: 6px;
-    }
-
-    .editor-heading {
-        padding: 8px;
-    }
-
-    .page-content {
-        padding: 9px;
-    }
-
-    .field {
-        margin-bottom: 11px;
-    }
-
-    .preview {
-        height: 110px;
-    }
-}
+  .choice-btn { display: block; width: 100%; text-align: left; margin: 6px 0; }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mt { margin-top: 12px; }
+  .small { font-size: 8px; color: #aaa; }
+  .good { color: var(--pastel-mint); }
+  .bad { color: var(--danger); }
+  .warn { color: var(--pastel-yellow); }
 </style>
 </head>
-
 <body>
+<div id="game-container">
 
-<canvas id="sunset"></canvas>
-
-<!-- MAIN MENU -->
-
-<section class="screen active" id="titleScreen">
-    <div class="title-menu">
-
-        <h1 class="game-title">MIAMI LAW '86</h1>
-
-        <button class="start-button"
-                onclick="showScreen('saveScreen')">
-            START GAME
-        </button>
-
-        <button class="secondary-button"
-                onclick="showScreen('settingsScreen')">
-            SETTINGS
-        </button>
-
-        <button class="secondary-button"
-                onclick="showScreen('aboutScreen')">
-            ABOUT
-        </button>
-
+  <!-- TITLE -->
+  <div id="screen-title" class="screen active">
+    <div class="title-art">
+      <div class="pixel-city"></div>
+      <h1>NEON JUSTICE '86</h1>
+      <div class="subtitle">SOUTH BEACH LAW • MIAMI VICE STYLE</div>
+      <p class="small mt" style="color:var(--pastel-pink)">Defend. Bribe. Survive. Make Partner.</p>
     </div>
-</section>
+    <div class="panel center">
+      <p class="small">1986 — Neon lights, pastel suits, and clients who may kill you.</p>
+      <button onclick="startNewGame()" class="pink" style="margin-top:16px">NEW GAME</button>
+      <button onclick="loadGame()" id="btn-load" class="hidden">CONTINUE</button>
+    </div>
+    <div class="panel panel-pink small">
+      <p>Inspired by Retro Bowl, Suits & Miami Vice. GTA-style Wanted system. Build your firm or climb the ranks.</p>
+    </div>
+  </div>
 
-<!-- ABOUT -->
-
-<section class="screen" id="aboutScreen">
-
+  <!-- NAME + FIRM -->
+  <div id="screen-create" class="screen">
+    <h1>CREATE YOUR LAWYER</h1>
     <div class="panel">
-
-        <header class="panel-header">
-            <button class="back-button"
-                    onclick="showScreen('titleScreen')">
-                &lt; BACK
-            </button>
-
-            <h2 class="panel-title">ABOUT THE GAME</h2>
-
-            <span></span>
-        </header>
-
-        <div class="about-content">
-
-            <div class="about-year">MIAMI, FLORIDA | 1986</div>
-
-            <h1 class="about-heading">MIAMI LAW '86</h1>
-
-            <p class="about-description">
-                Welcome to Miami, 1986.
-
-                <br><br>
-
-                Step into a city defined by ambition, opportunity,
-                power, and crime.
-
-                <br><br>
-
-                Create your own character, establish your background,
-                and begin building your story in a world where
-                every decision can shape your future.
-
-                <br><br>
-
-                Your identity is yours to create.
-                Your story is yours to write.
-            </p>
-
-            <hr class="about-divider">
-
-            <p class="about-footer">
-                MIAMI LAW '86
-                <br><br>
-                A NEW STORY BEGINS HERE.
-            </p>
-
-        </div>
-
+      <label>YOUR NAME</label><br>
+      <input type="text" id="input-name" maxlength="16" placeholder="e.g. SONNY CROCKETT" value="MAX REED">
     </div>
-
-</section>
-
-<!-- SETTINGS -->
-
-<section class="screen" id="settingsScreen">
-
     <div class="panel">
-
-        <header class="panel-header">
-
-            <button class="back-button"
-                    onclick="showScreen('titleScreen')">
-                &lt; BACK
-            </button>
-
-            <h2 class="panel-title">SETTINGS</h2>
-
-            <span></span>
-
-        </header>
-
-        <div class="settings-content">
-
-            <section class="settings-section">
-
-                <h3>AUDIO SETTINGS</h3>
-
-                <div class="setting-row">
-                    <div class="setting-top">
-                        <label class="setting-label" for="masterVolume">
-                            MASTER VOLUME
-                        </label>
-                        <span class="setting-value" id="masterValue">100%</span>
-                    </div>
-
-                    <input type="range" id="masterVolume"
-                           min="0" max="100" value="100">
-                </div>
-
-                <div class="setting-row">
-                    <div class="setting-top">
-                        <label class="setting-label" for="musicVolume">
-                            MUSIC VOLUME
-                        </label>
-                        <span class="setting-value" id="musicValue">80%</span>
-                    </div>
-
-                    <input type="range" id="musicVolume"
-                           min="0" max="100" value="80">
-                </div>
-
-                <div class="setting-row">
-                    <div class="setting-top">
-                        <label class="setting-label" for="sfxVolume">
-                            SOUND EFFECTS
-                        </label>
-                        <span class="setting-value" id="sfxValue">100%</span>
-                    </div>
-
-                    <input type="range" id="sfxVolume"
-                           min="0" max="100" value="100">
-                </div>
-
-                <p class="setting-hint">
-                    Audio controls will apply when the game audio system is added.
-                </p>
-
-            </section>
-
-            <section class="settings-section">
-
-                <h3>DISPLAY SETTINGS</h3>
-
-                <div class="setting-row">
-
-                    <div class="setting-top">
-                        <label class="setting-label" for="brightness">
-                            BRIGHTNESS
-                        </label>
-
-                        <span class="setting-value" id="brightnessValue">
-                            100%
-                        </span>
-                    </div>
-
-                    <input type="range" id="brightness"
-                           min="50" max="150" value="100">
-
-                    <p class="setting-hint">
-                        Adjust the brightness of the game environment.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <section class="settings-section">
-
-                <h3>GAMEPLAY SETTINGS</h3>
-
-                <div class="setting-row">
-
-                    <div class="setting-top">
-                        <label class="setting-label" for="gore">
-                            BLOOD & GORE
-                        </label>
-                    </div>
-
-                    <select class="setting-select" id="gore">
-                        <option value="0">OFF</option>
-                        <option value="1">LOW</option>
-                        <option value="2" selected>NORMAL</option>
-                        <option value="3">HIGH</option>
-                    </select>
-
-                    <p class="setting-hint">
-                        Controls the intensity of blood and gore effects
-                        when those effects are implemented.
-                    </p>
-
-                </div>
-
-            </section>
-
+      <h2>CHOOSE YOUR PATH</h2>
+      <div class="grid-2">
+        <div class="case-card">
+          <h3>1-2 ★ FIRM</h3>
+          <p class="small">Petty crimes, low pay, slow climb. Easier ranks.</p>
+          <button onclick="chooseFirm('low')">JOIN</button>
         </div>
-
-        <footer class="settings-bottom">
-
-            <span class="settings-status" id="settingsStatus">
-                SETTINGS SAVED
-            </span>
-
-            <button class="action-button" onclick="resetSettings()">
-                RESET DEFAULTS
-            </button>
-
-        </footer>
-
+        <div class="case-card">
+          <h3>5 ★ FIRM</h3>
+          <p class="small">Elite clients, high stakes, hard to make Managing Partner.</p>
+          <button onclick="chooseFirm('elite')" class="gold">JOIN</button>
+        </div>
+      </div>
+      <div class="case-card mt">
+        <h3>START YOUR OWN FIRM</h3>
+        <p class="small">Hire staff, control everything. Risky start, full freedom.</p>
+        <button onclick="chooseFirm('own')" class="pink">FOUND FIRM</button>
+      </div>
     </div>
-
-</section>
-
-<!-- SAVE SELECTION AND CHARACTER CREATION -->
-
-<section class="screen" id="saveScreen">
-
     <div class="panel">
-
-        <header class="panel-header">
-
-            <button class="back-button"
-                    onclick="showScreen('titleScreen')">
-                &lt; BACK
-            </button>
-
-            <h2 class="panel-title">SAVE SELECTION</h2>
-
-            <span></span>
-
-        </header>
-
-        <div class="save-layout">
-
-            <div class="save-list">
-
-                <div class="section-label">YOUR SAVES</div>
-
-                <div id="saveSlots"></div>
-
-            </div>
-
-            <div class="editor">
-
-                <h3 class="editor-heading">CHARACTER CREATION</h3>
-
-                <form id="characterForm"
-                      style="display:flex;flex:1;min-height:0;flex-direction:column;">
-
-                    <div class="page-content">
-
-                        <!-- PAGE 1 -->
-
-                        <div class="page active" data-page="0">
-
-                            <div class="field">
-                                <label for="saveName">SAVE FILE NAME</label>
-                                <input id="saveName"
-                                       placeholder="My first save"
-                                       maxlength="25"
-                                       required>
-                            </div>
-
-                            <div class="field">
-                                <label for="characterName">CHARACTER NAME</label>
-                                <input id="characterName"
-                                       placeholder="Enter name"
-                                       maxlength="30"
-                                       required>
-                            </div>
-
-                            <div class="field">
-                                <label for="age">CHARACTER AGE (24+)</label>
-                                <input id="age"
-                                       type="number"
-                                       min="24"
-                                       max="100"
-                                       step="1"
-                                       placeholder="24"
-                                       required>
-                            </div>
-
-                        </div>
-
-                        <!-- PAGE 2 -->
-
-                        <div class="page" data-page="1">
-
-                            <div class="field">
-
-                                <label for="university">
-                                    UNIVERSITY ATTENDED
-                                </label>
-
-                                <select id="university" required>
-                                    <option value="">Select university</option>
-                                    <option>University of Miami</option>
-                                    <option>Florida State University</option>
-                                    <option>University of Florida</option>
-                                    <option>Florida International University</option>
-                                    <option>University of Central Florida</option>
-                                    <option>Harvard University</option>
-                                    <option>Yale University</option>
-                                    <option>Columbia University</option>
-                                    <option>New York University</option>
-                                    <option>Stanford University</option>
-                                    <option>Other</option>
-                                </select>
-
-                            </div>
-
-                            <p style="font-size:8px;line-height:2.2;color:#d5b8cb;">
-                                Choose the university your character attended.
-                                Their education becomes part of their profile.
-                            </p>
-
-                        </div>
-
-                        <!-- PAGE 3 -->
-
-                        <div class="page" data-page="2">
-
-                            <div class="appearance-layout">
-
-                                <div>
-
-                                    <div class="field">
-                                        <label for="skin">SKIN TONE</label>
-                                        <select id="skin">
-                                            <option value="#f1c49b">Light</option>
-                                            <option value="#d99b70">Medium</option>
-                                            <option value="#a96843">Tan</option>
-                                            <option value="#75442f">Dark</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="field">
-                                        <label for="hair">HAIRSTYLE</label>
-                                        <select id="hair">
-                                            <option value="short">Short</option>
-                                            <option value="long">Long</option>
-                                            <option value="buzz">Buzz Cut</option>
-                                            <option value="curly">Curly</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="field">
-                                        <label for="outfit">OUTFIT</label>
-                                        <select id="outfit">
-                                            <option value="#263c68">Blue Suit</option>
-                                            <option value="#292929">Black Suit</option>
-                                            <option value="#e8e0cf">White Suit</option>
-                                            <option value="#a53e57">Red Jacket</option>
-                                            <option value="#397b72">Casual</option>
-                                        </select>
-                                    </div>
-
-                                </div>
-
-                                <div class="preview">
-                                    <canvas id="characterCanvas"
-                                            width="25"
-                                            height="30"></canvas>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <footer class="editor-footer">
-
-                        <div class="navigation">
-
-                            <button type="button"
-                                    class="action-button"
-                                    id="prevButton"
-                                    onclick="changePage(-1)">
-                                BACK
-                            </button>
-
-                            <button type="button"
-                                    class="action-button"
-                                    id="nextButton"
-                                    onclick="changePage(1)">
-                                NEXT
-                            </button>
-
-                            <button type="submit"
-                                    class="action-button"
-                                    id="saveButton"
-                                    hidden>
-                                SAVE CHARACTER
-                            </button>
-
-                        </div>
-
-                        <div class="page-indicator" id="pageIndicator">
-                            PAGE 1 / 3
-                        </div>
-
-                        <div id="message"></div>
-
-                        <div class="save-actions">
-                            <button type="button"
-                                    class="delete-button"
-                                    onclick="deleteSave()">
-                                DELETE SAVE
-                            </button>
-                        </div>
-
-                    </footer>
-
-                </form>
-
-            </div>
-
-        </div>
-
+      <label><input type="checkbox" id="chk-story"> STORY MODE (connected cases & endings)</label>
     </div>
+  </div>
 
-</section>
+  <!-- HUB -->
+  <div id="screen-hub" class="screen">
+    <div class="hud" id="hud"></div>
+    <div class="pixel-city"></div>
+    <h1 id="hub-title">YOUR OFFICE</h1>
+    <div class="panel" id="hub-status"></div>
+    <div class="grid-2">
+      <button onclick="showCases()">TAKE A CASE</button>
+      <button onclick="showHire()">HIRE STAFF</button>
+      <button onclick="showShop()">SHOP</button>
+      <button onclick="showStaff()">MY STAFF</button>
+      <button onclick="showClients()">CLIENTS</button>
+      <button onclick="advanceDay()" class="pink">END DAY</button>
+    </div>
+    <div class="log" id="hub-log"></div>
+    <button onclick="saveGame()" class="mt">SAVE</button>
+    <button onclick="confirmRestart()" class="danger">QUIT</button>
+  </div>
+
+  <!-- CASES -->
+  <div id="screen-cases" class="screen">
+    <div class="hud" id="hud-cases"></div>
+    <h1>AVAILABLE CASES</h1>
+    <div id="case-list"></div>
+    <button onclick="showScreen('hub')">BACK</button>
+  </div>
+
+  <!-- CASE PLAY -->
+  <div id="screen-trial" class="screen">
+    <div class="hud" id="hud-trial"></div>
+    <h1 id="trial-title">TRIAL</h1>
+    <div class="panel" id="trial-info"></div>
+    <div class="panel panel-pink" id="trial-details"></div>
+    <div id="trial-choices"></div>
+    <div class="log" id="trial-log"></div>
+  </div>
+
+  <!-- HIRE -->
+  <div id="screen-hire" class="screen">
+    <div class="hud" id="hud-hire"></div>
+    <h1>HIRE STAFF</h1>
+    <p class="small">Higher ★ = better intel, better work, higher salary.</p>
+    <div id="hire-list"></div>
+    <button onclick="showScreen('hub')">BACK</button>
+  </div>
+
+  <!-- STAFF VIEW -->
+  <div id="screen-staff" class="screen">
+    <h1>YOUR TEAM</h1>
+    <div id="staff-list"></div>
+    <button onclick="showScreen('hub')">BACK</button>
+  </div>
+
+  <!-- SHOP -->
+  <div id="screen-shop" class="screen">
+    <div class="hud" id="hud-shop"></div>
+    <h1>SOUTH BEACH SHOPS</h1>
+    <div id="shop-list"></div>
+    <button onclick="showScreen('hub')">BACK</button>
+  </div>
+
+  <!-- CLIENTS -->
+  <div id="screen-clients" class="screen">
+    <h1>CLIENT RELATIONSHIPS</h1>
+    <div id="client-list"></div>
+    <button onclick="showScreen('hub')">BACK</button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="screen-gameover" class="screen">
+    <div class="title-art">
+      <h1 style="color:var(--danger)">GAME OVER</h1>
+      <p id="go-reason" class="mt"></p>
+    </div>
+    <div class="center">
+      <button onclick="startNewGame()" class="pink">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- ENDING -->
+  <div id="screen-ending" class="screen">
+    <div class="title-art">
+      <h1 id="ending-title">THE END</h1>
+      <p id="ending-text" class="mt"></p>
+    </div>
+    <div class="center">
+      <button onclick="startNewGame()" class="pink">PLAY AGAIN</button>
+    </div>
+  </div>
+
+</div>
 
 <script>
-
-/* =================================
-   PIXEL ART BACKGROUND
-================================= */
-
-const canvas = document.getElementById("sunset");
-const ctx = canvas.getContext("2d");
-
-canvas.width = 320;
-canvas.height = 180;
-
-const colors = [
-    [91,35,112],
-    [133,43,132],
-    [180,53,140],
-    [221,69,137],
-    [244,91,123],
-    [255,119,109],
-    [255,150,91],
-    [255,183,91],
-    [255,211,112],
-    [255,231,157]
-];
-
-function getColor(t) {
-    const scaled = t * (colors.length - 1);
-    const i = Math.floor(scaled);
-    const a = colors[i];
-    const b = colors[Math.min(i+1, colors.length-1)];
-    const f = scaled-i;
-
-    return a.map((v,n) => Math.round(v+(b[n]-v)*f));
-}
-
-for(let y=0;y<180;y+=2) {
-    for(let x=0;x<320;x+=2) {
-
-        const variation =
-            Math.sin(x*.17+y*.11)*.012 +
-            Math.sin(x*.07-y*.19)*.012;
-
-        const color = getColor(
-            Math.max(0,Math.min(1,y/180+variation))
-        );
-
-        ctx.fillStyle = `rgb(${color.join(",")})`;
-        ctx.fillRect(x,y,2,2);
-    }
-}
-
-// Unstriped pixel sun
-
-ctx.fillStyle="#fff0a6";
-
-for(let y=-23;y<=23;y+=2) {
-    for(let x=-23;x<=23;x+=2) {
-        if(x*x+y*y<=23*23) {
-            ctx.fillRect(160+x,66+y,2,2);
-        }
-    }
-}
-
-/* =================================
-   SCREEN NAVIGATION
-================================= */
-
-function showScreen(id) {
-
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-
-    if(id === "saveScreen") renderSaves();
-}
-
-/* =================================
-   SETTINGS SYSTEM
-================================= */
-
-const SETTINGS_KEY = "miamiLaw86_settings";
-
-const defaultSettings = {
-    masterVolume: 100,
-    musicVolume: 80,
-    sfxVolume: 100,
-    brightness: 100,
-    gore: 2
+// ========== GAME STATE ==========
+const G = {
+  name: "MAX REED",
+  firmType: null, // low, elite, own
+  firmName: "",
+  firmStars: 1,
+  rank: "Associate",
+  rankProgress: 0,
+  money: 2500,
+  wanted: 0,
+  day: 1,
+  suit: 1, // 1-5 quality
+  car: 0,
+  office: 1,
+  reputation: 20,
+  story: false,
+  storyStage: 0,
+  bribesTaken: 0,
+  shadyCases: 0,
+  staff: {
+    secretary: null,
+    paralegal: null,
+    associate: null
+  },
+  clients: {},
+  activeCase: null,
+  log: [],
+  casesDone: 0,
+  storyFlags: {}
 };
 
-function loadSettings() {
-    try {
-        const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-        return Object.fromEntries(
-            Object.entries(defaultSettings).map(([key, fallback]) => {
-                const value = Number(stored[key]);
-                return [
-                    key,
-                    Number.isFinite(value)
-                        ? Math.max(
-                            key === "brightness" ? 50 : 0,
-                            Math.min(
-                                key === "brightness" ? 150 :
-                                key === "gore" ? 3 : 100,
-                                value
-                            )
-                        )
-                        : fallback
-                ];
-            })
-        );
-    } catch {
-        return {...defaultSettings};
-    }
-}
+const RANKS = {
+  low: ["Junior Assoc", "Associate", "Senior Assoc", "Junior Partner", "Partner"],
+  elite: ["Junior Assoc", "Associate", "Senior Assoc", "Counsel", "Junior Partner", "Partner", "Senior Partner", "Managing Partner"],
+  own: ["Founder"]
+};
 
-let settings = loadSettings();
-
-function persistSettings() {
-    try {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-        document.getElementById("settingsStatus").textContent = "SETTINGS SAVED";
-    } catch {
-        document.getElementById("settingsStatus").textContent = "SAVE UNAVAILABLE";
-    }
-}
-
-function applySettings() {
-
-    document.getElementById("masterVolume").value = settings.masterVolume;
-    document.getElementById("musicVolume").value = settings.musicVolume;
-    document.getElementById("sfxVolume").value = settings.sfxVolume;
-    document.getElementById("brightness").value = settings.brightness;
-    document.getElementById("gore").value = settings.gore;
-
-    document.getElementById("masterValue").textContent = settings.masterVolume + "%";
-    document.getElementById("musicValue").textContent = settings.musicVolume + "%";
-    document.getElementById("sfxValue").textContent = settings.sfxVolume + "%";
-    document.getElementById("brightnessValue").textContent = settings.brightness + "%";
-
-    // Brightness changes the actual pixel-art environment.
-    canvas.style.filter = `brightness(${settings.brightness / 100})`;
-}
-
-function updateSetting(key, value) {
-
-    settings[key] = Number(value);
-
-    applySettings();
-    persistSettings();
-}
-
-const settingControls = [
-    ["masterVolume","masterVolume"],
-    ["musicVolume","musicVolume"],
-    ["sfxVolume","sfxVolume"],
-    ["brightness","brightness"],
-    ["gore","gore"]
+const STAFF_POOL = [
+  { role: "secretary", name: "TINA VALDEZ", stars: 1, cost: 800, salary: 200 },
+  { role: "secretary", name: "LISA MONROE", stars: 3, cost: 2200, salary: 450 },
+  { role: "secretary", name: "CANDY STARR", stars: 5, cost: 5000, salary: 900 },
+  { role: "paralegal", name: "RICK TORRES", stars: 1, cost: 1000, salary: 250 },
+  { role: "paralegal", name: "JENNY BLAKE", stars: 3, cost: 2800, salary: 550 },
+  { role: "paralegal", name: "MARCO DIAZ", stars: 5, cost: 6000, salary: 1100 },
+  { role: "associate", name: "TONY REED", stars: 2, cost: 3500, salary: 700 },
+  { role: "associate", name: "SOPHIA GRANT", stars: 4, cost: 7500, salary: 1400 },
+  { role: "associate", name: "ALEX VANCE", stars: 5, cost: 12000, salary: 2200 }
 ];
 
-settingControls.forEach(([id,key]) => {
-    document.getElementById(id).addEventListener("input", event => {
-        updateSetting(key,event.target.value);
-    });
-});
+const SHOP_ITEMS = [
+  { id: "suit2", name: "PASTEL LINEN SUIT", type: "suit", level: 2, cost: 1200, desc: "Looks decent in court" },
+  { id: "suit3", name: "NEON PINK POWER SUIT", type: "suit", level: 3, cost: 3500, desc: "Judge notices" },
+  { id: "suit4", name: "WHITE MIAMI VICE SUIT", type: "suit", level: 4, cost: 8000, desc: "High status" },
+  { id: "suit5", name: "GOLD TRIM TUX", type: "suit", level: 5, cost: 15000, desc: "Legendary presence" },
+  { id: "car1", name: "USED FERRARI 308", type: "car", level: 1, cost: 18000, desc: "Street cred + clients" },
+  { id: "car2", name: "TESTAROSSA", type: "car", level: 2, cost: 45000, desc: "Major flex" },
+  { id: "office2", name: "BETTER DESKS", type: "office", level: 2, cost: 4000, desc: "Staff efficiency" },
+  { id: "office3", name: "OCEAN VIEW SUITE", type: "office", level: 3, cost: 20000, desc: "Attracts elite clients" }
+];
 
-function resetSettings() {
+const CLIENT_TEMPLATES = [
+  { name: "RICO 'SHARK' MARTINEZ", tier: 4, danger: 4, type: "cartel", monthly: 800 },
+  { name: "DONNA BELLINI", tier: 3, danger: 1, type: "socialite", monthly: 500 },
+  { name: "CAPTAIN FRANK HARRIS", tier: 2, danger: 0, type: "cop", monthly: 300 },
+  { name: "JULIO 'CASH' RIVERA", tier: 5, danger: 5, type: "kingpin", monthly: 1500 },
+  { name: "MRS. EVELYN PRICE", tier: 2, danger: 0, type: "widow", monthly: 250 },
+  { name: "DJ NEON WAVE", tier: 3, danger: 2, type: "celebrity", monthly: 600 },
+  { name: "SENATOR CLAYMORE", tier: 5, danger: 3, type: "politician", monthly: 2000 },
+  { name: "TONY THE TOOTH", tier: 1, danger: 3, type: "thug", monthly: 150 }
+];
 
-    if(!confirm("RESET ALL SETTINGS TO DEFAULTS?")) return;
+const CASE_TYPES = [
+  { id: "dui", name: "DUI & Hit-and-Run", basePay: 800, shady: 1, difficulty: 1 },
+  { id: "assault", name: "Nightclub Assault", basePay: 1500, shady: 1, difficulty: 2 },
+  { id: "drug", name: "Cocaine Possession", basePay: 3000, shady: 3, difficulty: 3 },
+  { id: "fraud", name: "Bank Fraud", basePay: 5000, shady: 2, difficulty: 3 },
+  { id: "murder", name: "Murder Defense", basePay: 12000, shady: 4, difficulty: 5 },
+  { id: "civil", name: "Divorce Settlement", basePay: 2000, shady: 0, difficulty: 2 },
+  { id: "corruption", name: "Political Corruption", basePay: 15000, shady: 5, difficulty: 5 },
+  { id: "smuggle", name: "Boat Smuggling", basePay: 8000, shady: 4, difficulty: 4 }
+];
 
-    settings = {...defaultSettings};
-    applySettings();
-    persistSettings();
+const JUDGES = [
+  { name: "JUDGE HAYES", favor: "clean", harsh: 2 },
+  { name: "JUDGE 'ICE' RAMIREZ", favor: "style", harsh: 3 },
+  { name: "JUDGE THORNTON", favor: "money", harsh: 1 },
+  { name: "JUDGE VALENTINE", favor: "truth", harsh: 4 }
+];
+
+// ========== HELPERS ==========
+function $(id) { return document.getElementById(id); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('screen-' + id).classList.add('active');
+  if (id === 'hub') refreshHub();
+  if (id === 'cases') renderCases();
+  if (id === 'hire') renderHire();
+  if (id === 'shop') renderShop();
+  if (id === 'staff') renderStaff();
+  if (id === 'clients') renderClients();
 }
 
-applySettings();
+function stars(n) {
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
 
-/* =================================
-   CHARACTER PREVIEW
-================================= */
+function log(msg, type = '') {
+  G.log.unshift({ msg, type, day: G.day });
+  if (G.log.length > 30) G.log.pop();
+}
 
-const avatar = document.getElementById("characterCanvas");
-const av = avatar.getContext("2d");
+function addMoney(n) {
+  G.money += n;
+  if (G.money < 0) G.money = 0;
+}
 
-function drawCharacter() {
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
-    av.clearRect(0,0,25,30);
+function randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-    const skin = document.getElementById("skin").value;
-    const outfit = document.getElementById("outfit").value;
-    const hair = document.getElementById("hair").value;
+function saveGame() {
+  localStorage.setItem('neonJustice86', JSON.stringify(G));
+  log("Game saved.", "good");
+  refreshHub();
+}
 
-    // Body
-    av.fillStyle = outfit;
-    av.fillRect(5,18,15,12);
-    av.fillRect(3,21,3,8);
-    av.fillRect(19,21,3,8);
+function loadGame() {
+  const raw = localStorage.getItem('neonJustice86');
+  if (!raw) return;
+  Object.assign(G, JSON.parse(raw));
+  showScreen('hub');
+}
 
-    // Neck and face
-    av.fillStyle = skin;
-    av.fillRect(10,15,5,5);
-    av.fillRect(6,6,13,11);
-    av.fillRect(8,4,9,14);
+function startNewGame() {
+  Object.assign(G, {
+    name: "MAX REED", firmType: null, firmName: "", firmStars: 1, rank: "Associate",
+    rankProgress: 0, money: 2500, wanted: 0, day: 1, suit: 1, car: 0, office: 1,
+    reputation: 20, story: false, storyStage: 0, bribesTaken: 0, shadyCases: 0,
+    staff: { secretary: null, paralegal: null, associate: null },
+    clients: {}, activeCase: null, log: [], casesDone: 0, storyFlags: {}
+  });
+  localStorage.removeItem('neonJustice86');
+  showScreen('create');
+  $('input-name').value = "MAX REED";
+  $('chk-story').checked = false;
+}
 
-    // Hair
-    av.fillStyle = "#38251e";
+function confirmRestart() {
+  if (confirm("Quit to title? Unsaved progress lost.")) showScreen('title');
+}
 
-    if(hair === "long") {
-        av.fillRect(5,5,3,15);
-        av.fillRect(17,5,3,15);
-        av.fillRect(7,3,11,4);
-    } else if(hair === "buzz") {
-        av.fillRect(7,3,11,3);
-        av.fillRect(6,5,2,3);
-        av.fillRect(17,5,2,3);
-    } else if(hair === "curly") {
-        av.fillRect(5,4,4,5);
-        av.fillRect(8,2,5,5);
-        av.fillRect(13,3,5,5);
-        av.fillRect(17,5,3,4);
-    } else {
-        av.fillRect(7,3,11,4);
-        av.fillRect(6,5,2,3);
+// ========== CREATE ==========
+function chooseFirm(type) {
+  G.name = ($('input-name').value || "MAX REED").toUpperCase().slice(0, 16);
+  G.firmType = type;
+  G.story = $('chk-story').checked;
+  if (type === 'low') {
+    G.firmName = "BAYSIDE LEGAL";
+    G.firmStars = 2;
+    G.rank = "Junior Assoc";
+    G.money = 1800;
+  } else if (type === 'elite') {
+    G.firmName = "STERLING & CROWN";
+    G.firmStars = 5;
+    G.rank = "Junior Assoc";
+    G.money = 4000;
+  } else {
+    G.firmName = G.name + " & ASSOC.";
+    G.firmStars = 1;
+    G.rank = "Founder";
+    G.money = 5000;
+  }
+  log(`Joined ${G.firmName}. Welcome to South Beach, ${G.name}.`, "good");
+  if (G.story) {
+    log("STORY MODE: Cases will connect. Dig deeper.", "warn");
+    G.storyStage = 1;
+  }
+  showScreen('hub');
+}
+
+// ========== HUD ==========
+function renderHUD(targetId) {
+  const el = $(targetId);
+  if (!el) return;
+  let wantedStr = '★'.repeat(G.wanted) + '☆'.repeat(5 - G.wanted);
+  el.innerHTML = `
+    <div class="hud-item money">$${G.money}</div>
+    <div class="hud-item">DAY ${G.day}</div>
+    <div class="hud-item">REP ${G.reputation}</div>
+    <div class="hud-item wanted">WANTED ${wantedStr}</div>
+    <div class="hud-item">SUIT ${G.suit}★</div>
+  `;
+}
+
+// ========== HUB ==========
+function refreshHub() {
+  renderHUD('hud');
+  $('hub-title').textContent = G.firmName;
+  const s = G.staff;
+  let staffTxt = `Secretary: ${s.secretary ? s.secretary.name + ' ' + stars(s.secretary.stars) : 'NONE'} | `;
+  staffTxt += `Paralegal: ${s.paralegal ? s.paralegal.name + ' ' + stars(s.paralegal.stars) : 'NONE'} | `;
+  staffTxt += `Assoc: ${s.associate ? s.associate.name + ' ' + stars(s.associate.stars) : 'NONE'}`;
+
+  $('hub-status').innerHTML = `
+    <p><strong>${G.name}</strong> — ${G.rank} @ ${G.firmStars}★ Firm</p>
+    <p class="small">${staffTxt}</p>
+    <p class="small">Office Lv${G.office} | Car Lv${G.car} | Cases won/total: ${G.casesDone}</p>
+    ${G.story ? `<p class="warn">STORY STAGE ${G.storyStage}/5</p>` : ''}
+  `;
+
+  const logEl = $('hub-log');
+  logEl.innerHTML = G.log.slice(0, 8).map(l => `<p class="${l.type}">D${l.day}: ${l.msg}</p>`).join('') || '<p>No activity yet.</p>';
+
+  if (localStorage.getItem('neonJustice86')) $('btn-load').classList.remove('hidden');
+}
+
+// ========== CASES ==========
+function generateCase() {
+  const type = randomFrom(CASE_TYPES);
+  const clientT = randomFrom(CLIENT_TEMPLATES);
+  const judge = randomFrom(JUDGES);
+  let pay = type.basePay * (0.7 + clientT.tier * 0.25);
+  if (G.firmType === 'elite') pay *= 1.4;
+  if (G.firmType === 'low') pay *= 0.7;
+  if (G.office >= 3) pay *= 1.15;
+
+  // Story injection
+  let storyTag = null;
+  if (G.story && G.storyStage < 5 && Math.random() < 0.45) {
+    storyTag = 'story' + G.storyStage;
+  }
+
+  return {
+    id: Date.now() + Math.random(),
+    type,
+    client: { ...clientT },
+    judge,
+    pay: Math.floor(pay),
+    difficulty: type.difficulty,
+    shady: type.shady,
+    storyTag,
+    evidence: Math.random() > 0.4,
+    opponentStrength: 1 + Math.floor(Math.random() * 5)
+  };
+}
+
+function getSecretaryIntel(c) {
+  const sec = G.staff.secretary;
+  if (!sec) return "<p class='small'>No secretary. Limited info.</p>";
+  const s = sec.stars;
+  let html = `<p><strong>Secretary Intel (${stars(s)}):</strong></p><ul class="small">`;
+  html += `<li>Opponent strength: ${s >= 2 ? c.opponentStrength + '/5' : '???'}</li>`;
+  if (s >= 3) html += `<li>Judge: ${c.judge.name} — favors ${c.judge.favor}, harshness ${c.judge.harsh}</li>`;
+  if (s >= 4) html += `<li>Client danger: ${c.client.danger}/5 | Type: ${c.client.type}</li>`;
+  if (s >= 5) {
+    html += `<li>Past ties: ${c.storyTag ? 'This case links to a larger conspiracy...' : 'No major connections found.'}</li>`;
+    html += `<li>Weakness: ${c.evidence ? 'Solid evidence exists against client' : 'Prosecution case is thin'}</li>`;
+  }
+  html += '</ul>';
+  return html;
+}
+
+function renderCases() {
+  renderHUD('hud-cases');
+  const list = $('case-list');
+  const cases = [generateCase(), generateCase(), generateCase()];
+  list.innerHTML = cases.map((c, i) => `
+    <div class="case-card">
+      <h3>${c.type.name} ${c.storyTag ? '★STORY★' : ''}</h3>
+      <p>Client: ${c.client.name} (Tier ${c.client.tier})</p>
+      <p class="small">Payout est: $${c.pay} | Difficulty ${c.difficulty} | Shady ${c.shady}/5</p>
+      ${getSecretaryIntel(c)}
+      <button onclick="startCase(${i})" data-case='${JSON.stringify(c).replace(/'/g, "&#39;")}'>TAKE CASE</button>
+    </div>
+  `).join('');
+  // store cases temporarily
+  window._tempCases = cases;
+}
+
+function startCase(idx) {
+  G.activeCase = window._tempCases[idx];
+  const c = G.activeCase;
+  // ensure client exists in relations
+  if (!G.clients[c.client.name]) {
+    G.clients[c.client.name] = { ...c.client, rel: 50, active: true };
+  }
+  showScreen('trial');
+  beginTrial();
+}
+
+// ========== TRIAL ==========
+let trialState = {};
+
+function beginTrial() {
+  const c = G.activeCase;
+  trialState = {
+    phase: 0,
+    score: 0,
+    maxScore: 0,
+    choicesMade: 0
+  };
+  renderHUD('hud-trial');
+  $('trial-title').textContent = c.type.name.toUpperCase();
+  $('trial-info').innerHTML = `
+    <p>Client: <strong>${c.client.name}</strong></p>
+    <p>Judge: ${c.judge.name}</p>
+    <p>Potential: $${c.pay}</p>
+  `;
+  $('trial-details').innerHTML = getSecretaryIntel(c) + `
+    <p class="small mt">Your Suit: ${G.suit}★ | Reputation: ${G.reputation}</p>
+  `;
+  $('trial-log').innerHTML = '';
+  nextTrialPhase();
+}
+
+function trialLog(msg) {
+  const el = $('trial-log');
+  el.innerHTML = `<p>${msg}</p>` + el.innerHTML;
+}
+
+function nextTrialPhase() {
+  const c = G.activeCase;
+  const choicesEl = $('trial-choices');
+  trialState.phase++;
+
+  if (trialState.phase === 1) {
+    trialLog("Court is in session. Opening statements.");
+    choicesEl.innerHTML = `
+      <p class="warn">How do you present yourself?</p>
+      <button class="choice-btn" onclick="trialChoice('style', 2)">Flashy Miami confidence (suit helps)</button>
+      <button class="choice-btn" onclick="trialChoice('style', 1)">Professional & calm</button>
+      <button class="choice-btn" onclick="trialChoice('style', 0)">Aggressive attack</button>
+    `;
+  } else if (trialState.phase === 2) {
+    trialLog("Evidence phase.");
+    choicesEl.innerHTML = `
+      <p class="warn">Evidence strategy?</p>
+      <button class="choice-btn" onclick="trialChoice('evidence', cEvidence())">Challenge the evidence</button>
+      <button class="choice-btn" onclick="trialChoice('evidence', 1)">Focus on character witnesses</button>
+      <button class="choice-btn" onclick="trialChoice('evidence', 0)">Object constantly</button>
+      ${G.staff.paralegal ? `<button class="choice-btn pink" onclick="trialChoice('evidence', 2 + G.staff.paralegal.stars * 0.3)">Use paralegal research</button>` : ''}
+    `;
+  } else if (trialState.phase === 3) {
+    trialLog("Closing arguments & jury.");
+    choicesEl.innerHTML = `
+      <p class="warn">Final approach?</p>
+      <button class="choice-btn" onclick="trialChoice('close', 2)">Emotional appeal</button>
+      <button class="choice-btn" onclick="trialChoice('close', 1)">Cold hard facts</button>
+      <button class="choice-btn" onclick="trialChoice('close', 0)">Blame the system</button>
+      ${c.shady >= 3 ? `<button class="choice-btn danger" onclick="trialChoice('bribe', 0)">Offer a quiet 'donation' to the court (RISKY)</button>` : ''}
+    `;
+  } else {
+    resolveTrial();
+  }
+}
+
+function cEvidence() {
+  const c = G.activeCase;
+  let base = c.evidence ? 0 : 2;
+  if (G.staff.paralegal) base += G.staff.paralegal.stars * 0.4;
+  return base;
+}
+
+function trialChoice(type, val) {
+  const c = G.activeCase;
+  let points = Number(val) || 0;
+
+  if (type === 'style') {
+    points += (G.suit - 1) * 0.6;
+    if (c.judge.favor === 'style') points += 1.5;
+    trialLog(`You chose your presentation style. Suit quality mattered.`);
+  }
+  if (type === 'evidence') {
+    if (c.judge.favor === 'truth') points += 1;
+    trialLog(`Evidence phase complete.`);
+  }
+  if (type === 'close') {
+    points += G.reputation / 40;
+    trialLog(`Closing arguments delivered.`);
+  }
+  if (type === 'bribe') {
+    G.bribesTaken++;
+    G.wanted = clamp(G.wanted + 1, 0, 5);
+    G.shadyCases++;
+    points += 3;
+    addMoney(-Math.floor(c.pay * 0.15));
+    trialLog(`A quiet envelope was passed. Wanted level rose.`);
+    if (Math.random() < 0.25 + G.wanted * 0.1) {
+      fbiRaid();
+      return;
     }
+  }
 
-    // Eyes and mouth
-    av.fillStyle="#24172e";
-    av.fillRect(9,10,2,2);
-    av.fillRect(15,10,2,2);
-    av.fillRect(11,15,3,1);
+  // Associate help
+  if (G.staff.associate && Math.random() < 0.4) {
+    points += G.staff.associate.stars * 0.4;
+    trialLog(`${G.staff.associate.name} provided key support.`);
+  }
+
+  trialState.score += points;
+  trialState.maxScore += 4;
+  trialState.choicesMade++;
+  nextTrialPhase();
 }
 
-["skin","hair","outfit"].forEach(id => {
-    document.getElementById(id).addEventListener("change",drawCharacter);
-});
+function resolveTrial() {
+  const c = G.activeCase;
+  const ratio = trialState.score / Math.max(trialState.maxScore, 1);
+  const diffMod = 1 - (c.difficulty * 0.08);
+  const winChance = clamp(ratio * diffMod + (G.reputation / 200), 0.15, 0.92);
+  const won = Math.random() < winChance;
 
-drawCharacter();
+  let payout = won ? c.pay : Math.floor(c.pay * 0.15);
+  if (c.client.tier >= 4) payout = Math.floor(payout * 1.3);
+  addMoney(payout);
 
-/* =================================
-   SAVE SYSTEM
-================================= */
-
-const STORAGE_KEY = "miamiLaw86_saves";
-
-function loadSaves() {
-    try {
-        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-
-        if(!Array.isArray(data)) return Array(5).fill(null);
-
-        return Array.from({length:5},(_,i) => {
-            const save = data[i];
-
-            if(!save || typeof save !== "object") return null;
-
-            return {
-                saveName: String(save.saveName || ""),
-                characterName: String(save.characterName || ""),
-                age: Number(save.age),
-                university: String(save.university || ""),
-                skin: save.skin || "#f1c49b",
-                hair: save.hair || "short",
-                outfit: save.outfit || "#263c68"
-            };
-        });
-    } catch {
-        return Array(5).fill(null);
+  const client = G.clients[c.client.name];
+  if (won) {
+    client.rel = clamp(client.rel + 15, 0, 100);
+    G.reputation = clamp(G.reputation + 4 + c.client.tier, 0, 100);
+    G.rankProgress += 8 + c.difficulty;
+    log(`WON: ${c.type.name} for ${c.client.name}. +$${payout}`, "good");
+  } else {
+    client.rel = clamp(client.rel - 20, 0, 100);
+    G.reputation = clamp(G.reputation - 5, 0, 100);
+    log(`LOST: ${c.type.name}. Only $${payout} recovered.`, "bad");
+    if (client.rel < 25 && client.danger >= 3 && Math.random() < 0.35) {
+      clientKillsYou(client);
+      return;
     }
-}
+  }
 
-let saves = loadSaves();
-let selectedSlot = 0;
-let currentPage = 0;
+  if (c.shady >= 3) G.shadyCases++;
+  G.casesDone++;
+  G.wanted = clamp(G.wanted + (c.shady >= 4 ? 1 : 0) - (won && c.shady === 0 ? 1 : 0), 0, 5);
 
-function persistSaves() {
-    try {
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(saves));
-        return true;
-    } catch {
-        return false;
+  // Story progress
+  if (c.storyTag && won) {
+    G.storyStage++;
+    G.storyFlags[c.storyTag] = true;
+    log(`STORY: Deeper connections uncovered. Stage ${G.storyStage}`, "warn");
+    if (G.storyStage >= 5) {
+      endStory();
+      return;
     }
+  }
+
+  checkRankUp();
+  checkWanted();
+  G.activeCase = null;
+
+  $('trial-choices').innerHTML = `
+    <div class="panel ${won ? '' : 'panel-pink'}">
+      <h2>${won ? 'CASE WON' : 'CASE LOST'}</h2>
+      <p>Payout: $${payout}</p>
+      <p>Client relationship: ${client.rel}%</p>
+      <button onclick="showScreen('hub')">RETURN TO OFFICE</button>
+    </div>
+  `;
 }
 
-function renderSaves() {
-
-    const container = document.getElementById("saveSlots");
-    container.innerHTML = "";
-
-    saves.forEach((save,index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "save-slot" +
-            (selectedSlot === index ? " selected" : "");
-
-        const title = document.createElement("span");
-        title.textContent = `SAVE SLOT 0${index+1}`;
-
-        const subtitle = document.createElement("span");
-        subtitle.className = "slot-subtitle";
-        subtitle.textContent = save
-            ? `${save.saveName} | ${save.characterName}`
-            : "EMPTY SLOT";
-
-        button.append(title,subtitle);
-        button.onclick = () => selectSlot(index);
-
-        container.appendChild(button);
-    });
+function clientKillsYou(client) {
+  showScreen('gameover');
+  $('go-reason').textContent = `${client.name} had you permanently silenced. Low relationship + dangerous client. You should have kept them happy.`;
 }
 
-function selectSlot(index) {
-
-    selectedSlot = index;
-
-    const save = saves[index];
-
-    document.getElementById("saveName").value = save?.saveName || "";
-    document.getElementById("characterName").value = save?.characterName || "";
-    document.getElementById("age").value = save?.age || "";
-    document.getElementById("university").value = save?.university || "";
-    document.getElementById("skin").value = save?.skin || "#f1c49b";
-    document.getElementById("hair").value = save?.hair || "short";
-    document.getElementById("outfit").value = save?.outfit || "#263c68";
-
-    currentPage = 0;
-
-    showPage();
-    drawCharacter();
-    renderSaves();
-
-    document.getElementById("message").textContent = "";
+function fbiRaid() {
+  showScreen('gameover');
+  $('go-reason').textContent = `FBI kicked in the door. Too many bribes and shady defenses. They had your phones tapped. Welcome to Club Fed.`;
 }
 
-/* =================================
-   CHARACTER CREATION PAGES
-================================= */
-
-function showPage() {
-
-    document.querySelectorAll(".page").forEach((page,index) => {
-        page.classList.toggle("active",index === currentPage);
-    });
-
-    document.getElementById("prevButton").style.visibility =
-        currentPage === 0 ? "hidden" : "visible";
-
-    document.getElementById("nextButton").hidden = currentPage === 2;
-    document.getElementById("saveButton").hidden = currentPage !== 2;
-
-    document.getElementById("pageIndicator").textContent =
-        `PAGE ${currentPage+1} / 3`;
-
-    document.getElementById("message").textContent = "";
-
-    document.querySelector(".page-content").scrollTop = 0;
+function checkWanted() {
+  if (G.wanted >= 5 && Math.random() < 0.4) {
+    fbiRaid();
+  }
 }
 
-function validatePage() {
+function checkRankUp() {
+  if (G.firmType === 'own') return;
+  const ranks = RANKS[G.firmType];
+  const idx = ranks.indexOf(G.rank);
+  const needed = (idx + 1) * 25;
+  if (G.rankProgress >= needed && idx < ranks.length - 1) {
+    G.rank = ranks[idx + 1];
+    G.rankProgress = 0;
+    log(`PROMOTED to ${G.rank}!`, "good");
+    if (G.rank === "Managing Partner") {
+      endStory(true);
+    }
+  }
+}
 
-    const fields = [
-        ["saveName","characterName","age"],
-        ["university"],
-        ["skin","hair","outfit"]
+function endStory(partner = false) {
+  showScreen('ending');
+  if (partner) {
+    $('ending-title').textContent = "MANAGING PARTNER";
+    $('ending-text').textContent = `You climbed the impossible ladder at ${G.firmName}. South Beach is yours. The neon never fades.`;
+  } else {
+    const endings = [
+      "You exposed the entire network. Some clients walked free, others went down. You became a legend — and a target.",
+      "You buried the truth for the highest bidder. Wealthy, powerful, and empty inside. Classic Miami ending.",
+      "You flipped and worked with the feds. Witness protection in Nebraska. No more neon.",
+      "You took the kingpin's side. Now you run half the docks. The law was just a costume."
     ];
-
-    for(const id of fields[currentPage]) {
-
-        const field = document.getElementById(id);
-
-        if(!field.checkValidity()) {
-            field.reportValidity();
-            return false;
-        }
-
-        if(field.tagName === "INPUT" && !field.value.trim()) {
-            field.focus();
-            return false;
-        }
-    }
-
-    if(currentPage === 0) {
-        const age = Number(document.getElementById("age").value);
-
-        if(!Number.isInteger(age) || age < 24 || age > 100) {
-            document.getElementById("age").focus();
-            return false;
-        }
-    }
-
-    if(currentPage === 0 &&
-       (!document.getElementById("saveName").value.trim() ||
-        !document.getElementById("characterName").value.trim())) {
-        return false;
-    }
-
-    return true;
+    $('ending-title').textContent = "STORY COMPLETE";
+    $('ending-text').textContent = endings[Math.floor(Math.random() * endings.length)];
+  }
 }
 
-function changePage(direction) {
-
-    if(direction > 0 && !validatePage()) return;
-
-    currentPage = Math.max(0,Math.min(2,currentPage+direction));
-
-    showPage();
+// ========== HIRE ==========
+function renderHire() {
+  renderHUD('hud-hire');
+  const list = $('hire-list');
+  list.innerHTML = STAFF_POOL.map((p, i) => {
+    const owned = G.staff[p.role] && G.staff[p.role].name === p.name;
+    return `
+      <div class="hire-card">
+        <h3>${p.name} — ${p.role.toUpperCase()} ${stars(p.stars)}</h3>
+        <p class="small">Hire: $${p.cost} | Salary/day: $${p.salary}</p>
+        <p class="small">Higher stars = better intel & performance.</p>
+        <button ${owned || G.money < p.cost ? 'disabled' : ''} onclick="hireStaff(${i})">${owned ? 'HIRED' : 'HIRE'}</button>
+      </div>
+    `;
+  }).join('');
 }
 
-/* =================================
-   SAVE CHARACTER
-================================= */
-
-document.getElementById("characterForm").addEventListener("submit",event => {
-
-    event.preventDefault();
-
-    if(currentPage !== 2 || !validatePage()) return;
-
-    const character = {
-
-        saveName: document.getElementById("saveName").value.trim(),
-
-        characterName: document.getElementById("characterName").value.trim(),
-
-        age: Number(document.getElementById("age").value),
-
-        university: document.getElementById("university").value,
-
-        skin: document.getElementById("skin").value,
-
-        hair: document.getElementById("hair").value,
-
-        outfit: document.getElementById("outfit").value
-    };
-
-    if(character.age < 24 || character.age > 100) {
-        document.getElementById("message").textContent =
-            "CHARACTER MUST BE 24 OR OLDER.";
-        return;
-    }
-
-    saves[selectedSlot] = character;
-
-    if(!persistSaves()) {
-        document.getElementById("message").textContent =
-            "SAVE FAILED. STORAGE MAY BE FULL.";
-        return;
-    }
-
-    renderSaves();
-
-    document.getElementById("message").textContent =
-        "CHARACTER SAVED SUCCESSFULLY.";
-});
-
-/* =================================
-   DELETE SAVE
-================================= */
-
-function deleteSave() {
-
-    if(!saves[selectedSlot]) {
-        document.getElementById("message").textContent =
-            "THIS SLOT IS EMPTY.";
-        return;
-    }
-
-    if(!confirm("DELETE THIS CHARACTER AND SAVE FILE?")) return;
-
-    const previous = saves[selectedSlot];
-
-    saves[selectedSlot] = null;
-
-    if(!persistSaves()) {
-        saves[selectedSlot] = previous;
-        document.getElementById("message").textContent =
-            "DELETE FAILED. STORAGE UNAVAILABLE.";
-        return;
-    }
-
-    selectSlot(selectedSlot);
-
-    document.getElementById("message").textContent =
-        "SAVE DELETED.";
+function hireStaff(idx) {
+  const p = STAFF_POOL[idx];
+  if (G.money < p.cost) return;
+  addMoney(-p.cost);
+  G.staff[p.role] = { ...p };
+  log(`Hired ${p.name} (${p.stars}★ ${p.role})`, "good");
+  renderHire();
 }
 
-/* INITIALIZE */
+function renderStaff() {
+  const s = G.staff;
+  $('staff-list').innerHTML = ['secretary', 'paralegal', 'associate'].map(role => {
+    const p = s[role];
+    if (!p) return `<div class="panel"><h3>${role.toUpperCase()}</h3><p class="small">Vacant</p></div>`;
+    return `<div class="panel"><h3>${p.name}</h3><p>${role} ${stars(p.stars)}</p><p class="small">Salary $${p.salary}/day</p></div>`;
+  }).join('');
+}
 
-selectSlot(0);
+// ========== SHOP ==========
+function renderShop() {
+  renderHUD('hud-shop');
+  $('shop-list').innerHTML = SHOP_ITEMS.map((item, i) => {
+    let owned = false;
+    if (item.type === 'suit' && G.suit >= item.level) owned = true;
+    if (item.type === 'car' && G.car >= item.level) owned = true;
+    if (item.type === 'office' && G.office >= item.level) owned = true;
+    return `
+      <div class="shop-card">
+        <h3>${item.name}</h3>
+        <p class="small">${item.desc}</p>
+        <p>$${item.cost}</p>
+        <button ${owned || G.money < item.cost ? 'disabled' : ''} onclick="buyItem(${i})">${owned ? 'OWNED' : 'BUY'}</button>
+      </div>
+    `;
+  }).join('');
+}
 
+function buyItem(idx) {
+  const item = SHOP_ITEMS[idx];
+  if (G.money < item.cost) return;
+  addMoney(-item.cost);
+  if (item.type === 'suit') G.suit = Math.max(G.suit, item.level);
+  if (item.type === 'car') G.car = Math.max(G.car, item.level);
+  if (item.type === 'office') G.office = Math.max(G.office, item.level);
+  log(`Bought ${item.name}`, "good");
+  if (item.type === 'car') G.reputation = clamp(G.reputation + 5, 0, 100);
+  renderShop();
+}
+
+// ========== CLIENTS ==========
+function renderClients() {
+  const names = Object.keys(G.clients);
+  if (!names.length) {
+    $('client-list').innerHTML = '<p class="small">No clients yet. Take cases.</p>';
+    return;
+  }
+  $('client-list').innerHTML = names.map(n => {
+    const c = G.clients[n];
+    return `
+      <div class="panel ${c.rel < 30 ? 'panel-pink' : ''}">
+        <h3>${c.name}</h3>
+        <p>Relationship: ${c.rel}% ${c.danger >= 3 ? '⚠ DANGEROUS' : ''}</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:${c.rel}%"></div></div>
+        <p class="small">Tier ${c.tier} | Monthly retainer ~$${c.monthly}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+// ========== DAY ADVANCE ==========
+function advanceDay() {
+  G.day++;
+  // salaries
+  let cost = 0;
+  Object.values(G.staff).forEach(s => { if (s) cost += s.salary; });
+  addMoney(-cost);
+  if (cost > 0) log(`Paid staff salaries: -$${cost}`);
+
+  // monthly retainers (every 5 days approx)
+  if (G.day % 5 === 0) {
+    let retain = 0;
+    Object.values(G.clients).forEach(c => {
+      if (c.rel >= 40) {
+        retain += c.monthly;
+        c.rel = clamp(c.rel - 3, 0, 100); // slowly decays if not worked
+      } else if (c.rel < 25 && c.danger >= 3 && Math.random() < 0.2) {
+        clientKillsYou(c);
+        return;
+      }
+    });
+    if (retain > 0) {
+      addMoney(retain);
+      log(`Client retainers: +$${retain}`, "good");
+    }
+  }
+
+  // random wanted decay or FBI check
+  if (G.wanted > 0 && Math.random() < 0.3) G.wanted--;
+  checkWanted();
+
+  // random event
+  if (Math.random() < 0.2) {
+    const events = [
+      () => { log("A tip from a confidential informant arrives.", "warn"); },
+      () => { addMoney(300); log("A grateful past client sent a bonus.", "good"); },
+      () => { G.wanted = clamp(G.wanted + 1, 0, 5); log("Someone talked. Wanted heat increased.", "bad"); },
+      () => { log("Neon lights flicker over Ocean Drive. Another day in paradise.", ""); }
+    ];
+    randomFrom(events)();
+  }
+
+  log(`Day ${G.day} begins.`);
+  refreshHub();
+}
+
+// ========== INIT ==========
+if (localStorage.getItem('neonJustice86')) {
+  $('btn-load').classList.remove('hidden');
+}
+showScreen('title');
 </script>
-
 </body>
 </html>
