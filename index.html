@@ -10,12 +10,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 :root {
-    --pink: #e64b91;
-    --orange: #ff985c;
     --gold: #ffdc82;
-    --purple: #54234f;
-    --dark: #24172e;
     --white: #fff7e9;
+    --dark: #24172e;
+    --pink: #d94382;
 }
 
 * {
@@ -24,7 +22,8 @@
 }
 
 body {
-    height: 100vh;
+    width: 100vw;
+    height: 100dvh;
     overflow: hidden;
     background: #a52b86;
     font-family: 'Press Start 2P', monospace;
@@ -44,36 +43,32 @@ canvas#sunset {
     position: absolute;
     inset: 0;
     display: none;
-    overflow-y: auto;
-    padding: 35px 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
 }
 
 .screen.active {
     display: flex;
 }
 
-/* TITLE SCREEN */
-
-#titleScreen {
-    align-items: center;
-    justify-content: center;
-}
+/* TITLE */
 
 .title-menu {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 23px;
-    transform: translateY(65px);
+    transform: translateY(55px);
 }
 
 .game-title {
-    font-size: clamp(16px, 4vw, 36px);
+    font-size: clamp(15px, 4vw, 36px);
     text-align: center;
     white-space: nowrap;
-    color: white;
     text-shadow: 4px 4px #87245f;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 button {
@@ -83,22 +78,22 @@ button {
 }
 
 .start-button {
-    background: #d94382;
+    background: var(--pink);
     border: 4px solid white;
-    padding: 19px 28px;
-    font-size: 12px;
+    padding: 17px 24px;
+    font-size: 11px;
+    min-width: 230px;
     box-shadow: 5px 5px 0 #87245f;
-    min-width: 240px;
 }
 
 .start-button:hover {
     background: white;
-    color: #d94382;
+    color: var(--pink);
 }
 
 .secondary-button {
-    border: none;
     background: transparent;
+    border: none;
     font-size: 9px;
     padding: 8px;
 }
@@ -107,31 +102,40 @@ button {
     color: var(--gold);
 }
 
-/* COMMON MENU */
+/* FIXED GAME WINDOW */
 
 .panel {
-    width: min(1050px, 100%);
-    margin: auto;
-    background: rgba(36, 23, 46, .94);
+    width: min(900px, 96vw);
+    height: min(610px, 92dvh);
+    background: rgba(36, 23, 46, .96);
     border: 4px solid var(--white);
-    box-shadow: 8px 8px 0 rgba(65, 23, 69, .65);
-    padding: 25px;
+    box-shadow: 7px 7px 0 rgba(65, 23, 69, .7);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.panel-header {
+    flex-shrink: 0;
+    text-align: center;
+    border-bottom: 2px solid #76516d;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
 }
 
 .panel-title {
     color: var(--gold);
-    font-size: clamp(13px, 2vw, 19px);
-    text-align: center;
-    margin-bottom: 25px;
+    font-size: clamp(11px, 1.8vw, 16px);
     line-height: 1.8;
 }
 
 .back-button {
+    position: absolute;
     background: transparent;
     border: 2px solid white;
-    padding: 10px;
-    font-size: 9px;
-    margin-bottom: 20px;
+    padding: 8px;
+    font-size: 8px;
 }
 
 .back-button:hover {
@@ -139,77 +143,107 @@ button {
     color: var(--dark);
 }
 
-/* SAVE SELECTION */
+/* SAVE PAGE */
 
 .save-layout {
     display: grid;
     grid-template-columns: .8fr 1.2fr;
-    gap: 22px;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.save-list {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 5px;
 }
 
 .section-label {
-    font-size: 10px;
     color: var(--gold);
-    margin-bottom: 16px;
+    font-size: 9px;
+    margin-bottom: 12px;
 }
 
 .save-slot {
     width: 100%;
-    text-align: left;
     background: #392943;
     border: 2px solid #76516d;
-    padding: 16px 12px;
-    margin-bottom: 12px;
-    font-size: 9px;
+    padding: 13px 10px;
+    margin-bottom: 9px;
+    text-align: left;
+    font-size: 8px;
     line-height: 1.8;
-    min-height: 68px;
 }
 
 .save-slot:hover,
 .save-slot.selected {
-    border: 2px solid var(--gold);
+    border-color: var(--gold);
     background: #58334e;
 }
 
 .slot-subtitle {
     display: block;
-    color: #c5a8bc;
     font-size: 7px;
+    color: #c5a8bc;
     margin-top: 5px;
 }
+
+/* EDITOR */
 
 .editor {
     background: #302238;
     border: 2px solid #76516d;
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .editor-heading {
+    flex-shrink: 0;
     color: var(--gold);
-    font-size: 11px;
-    margin-bottom: 20px;
+    font-size: 10px;
+    padding: 14px;
+    border-bottom: 2px solid #76516d;
+}
+
+.page-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
 }
 
 .field {
-    margin-bottom: 17px;
+    margin-bottom: 18px;
 }
 
 .field label {
     display: block;
     color: #e9c9dd;
     font-size: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 input, select {
     width: 100%;
-    padding: 13px 10px;
+    padding: 12px 9px;
     color: white;
     background: #21172b;
     border: 2px solid #8d6380;
     font-family: inherit;
-    font-size: 9px;
+    font-size: 8px;
     outline: none;
     border-radius: 0;
 }
@@ -222,15 +256,17 @@ select option {
     background: #21172b;
 }
 
+/* APPEARANCE */
+
 .appearance-layout {
     display: grid;
-    grid-template-columns: 1fr 115px;
-    gap: 15px;
+    grid-template-columns: 1fr 120px;
+    gap: 12px;
     align-items: center;
 }
 
 .preview {
-    height: 135px;
+    height: 150px;
     background: linear-gradient(#d95791, #f39b70);
     border: 3px solid white;
     display: flex;
@@ -244,66 +280,130 @@ select option {
     image-rendering: pixelated;
 }
 
-.save-actions {
+/* EDITOR FOOTER */
+
+.editor-footer {
+    flex-shrink: 0;
+    border-top: 2px solid #76516d;
+    padding: 12px;
+}
+
+.navigation {
     display: flex;
-    gap: 10px;
-    margin-top: 20px;
+    justify-content: space-between;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .action-button {
-    background: #d94382;
-    border: 3px solid white;
-    padding: 14px;
-    font-size: 9px;
+    background: var(--pink);
+    border: 2px solid white;
+    padding: 12px;
+    font-size: 8px;
 }
 
 .action-button:hover {
     background: white;
-    color: #d94382;
+    color: var(--pink);
 }
 
 .delete-button {
     background: transparent;
     border: 2px solid #ba607c;
-    padding: 12px;
+    padding: 10px;
+    font-size: 7px;
+}
+
+.page-indicator {
+    color: var(--gold);
     font-size: 8px;
+    text-align: center;
+    margin-top: 12px;
 }
-
-.delete-button:hover {
-    background: #ba607c;
-}
-
-/* MESSAGE */
 
 #message {
     color: var(--gold);
-    font-size: 8px;
-    line-height: 2;
-    margin-top: 15px;
-    min-height: 18px;
+    font-size: 7px;
+    line-height: 1.8;
+    margin-top: 9px;
+    min-height: 14px;
 }
 
-/* RESPONSIVE */
+.save-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
 
-@media(max-width: 700px) {
+/* INTERNAL SCROLLBARS */
+
+.page-content::-webkit-scrollbar,
+.save-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page-content::-webkit-scrollbar-thumb,
+.save-list::-webkit-scrollbar-thumb {
+    background: #a75c8b;
+}
+
+.page-content::-webkit-scrollbar-track,
+.save-list::-webkit-scrollbar-track {
+    background: #21172b;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    .panel {
+        height: 94dvh;
+        padding: 10px;
+    }
+
     .save-layout {
         grid-template-columns: 1fr;
+        grid-template-rows: 125px minmax(0, 1fr);
     }
 
-    .panel {
-        padding: 16px;
+    .save-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(90px, 1fr));
+        gap: 7px;
+        overflow-x: auto;
+        overflow-y: hidden;
     }
 
-    .screen {
-        padding: 15px;
+    .save-slot {
+        min-width: 90px;
+        height: 85px;
+        margin: 0;
     }
 
-    .title-menu {
-        transform: translateY(35px);
+    .appearance-layout {
+        grid-template-columns: 1fr 95px;
+    }
+
+    .preview {
+        height: 130px;
+    }
+
+    .back-button {
+        position: static;
+        margin-bottom: 9px;
+    }
+
+    .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .panel-title {
+        font-size: 10px;
     }
 }
-
 </style>
 </head>
 
@@ -315,450 +415,496 @@ select option {
 
 <section class="screen active" id="titleScreen">
     <div class="title-menu">
-
         <h1 class="game-title">MIAMI LAW '86</h1>
 
-        <button class="start-button" onclick="showScreen('saveScreen')">
+        <button class="start-button"
+                onclick="showScreen('saveScreen')">
             START GAME
         </button>
 
-        <button class="secondary-button" onclick="alert('Settings coming soon!')">
+        <button class="secondary-button"
+                onclick="alert('Settings coming soon!')">
             SETTINGS
         </button>
 
-        <button class="secondary-button" onclick="alert('Miami Law 1986')">
+        <button class="secondary-button"
+                onclick="alert('Miami Law 1986')">
             ABOUT
         </button>
-
     </div>
 </section>
 
 <!-- SAVE SCREEN -->
 
 <section class="screen" id="saveScreen">
-
     <div class="panel">
 
-        <button class="back-button" onclick="showScreen('titleScreen')">
-            &lt; BACK
-        </button>
-
-        <h2 class="panel-title">SELECT YOUR SAVE</h2>
+        <header class="panel-header">
+            <button class="back-button"
+                    onclick="showScreen('titleScreen')">
+                &lt; BACK
+            </button>
+            <h2 class="panel-title">SAVE SELECTION</h2>
+        </header>
 
         <div class="save-layout">
 
-            <!-- LEFT SIDE: FIVE SAVES -->
-
-            <div>
+            <div class="save-list">
                 <div class="section-label">YOUR SAVES</div>
-
                 <div id="saveSlots"></div>
             </div>
 
-            <!-- RIGHT SIDE: CHARACTER CREATION -->
-
             <div class="editor">
 
-                <h3 class="editor-heading">CHARACTER PROFILE</h3>
+                <h3 class="editor-heading">CHARACTER CREATION</h3>
 
-                <form id="characterForm">
+                <form id="characterForm"
+                      style="display:flex;flex:1;min-height:0;flex-direction:column;">
 
-                    <div class="field">
-                        <label for="saveName">SAVE FILE NAME</label>
-                        <input id="saveName"
-                               placeholder="My first save"
-                               maxlength="25"
-                               required>
-                    </div>
+                    <div class="page-content">
 
-                    <div class="field">
-                        <label for="characterName">CHARACTER NAME</label>
-                        <input id="characterName"
-                               placeholder="Enter character name"
-                               maxlength="30"
-                               required>
-                    </div>
+                        <!-- PAGE 1 -->
 
-                    <div class="field">
-                        <label for="age">CHARACTER AGE (24+)</label>
-                        <input id="age"
-                               type="number"
-                               min="24"
-                               max="100"
-                               placeholder="24"
-                               required>
-                    </div>
+                        <div class="page active" data-page="0">
 
-                    <div class="field">
-                        <label for="university">UNIVERSITY ATTENDED</label>
-                        <select id="university" required>
-                            <option value="">Select university</option>
-                            <option>University of Miami</option>
-                            <option>Florida State University</option>
-                            <option>University of Florida</option>
-                            <option>Florida International University</option>
-                            <option>University of Central Florida</option>
-                            <option>Harvard University</option>
-                            <option>Yale University</option>
-                            <option>Columbia University</option>
-                            <option>New York University</option>
-                            <option>Stanford University</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="skin">SKIN TONE</label>
-                        <select id="skin">
-                            <option value="#f1c49b">Light</option>
-                            <option value="#d99b70">Medium</option>
-                            <option value="#a96843">Tan</option>
-                            <option value="#75442f">Dark</option>
-                        </select>
-                    </div>
-
-                    <div class="appearance-layout">
-
-                        <div>
                             <div class="field">
-                                <label for="hair">HAIRSTYLE</label>
-                                <select id="hair">
-                                    <option value="short">Short</option>
-                                    <option value="long">Long</option>
-                                    <option value="buzz">Buzz Cut</option>
-                                    <option value="curly">Curly</option>
-                                </select>
+                                <label>SAVE FILE NAME</label>
+                                <input id="saveName"
+                                       placeholder="My first save"
+                                       maxlength="25"
+                                       required>
                             </div>
 
                             <div class="field">
-                                <label for="outfit">OUTFIT</label>
-                                <select id="outfit">
-                                    <option value="#263c68">Blue Suit</option>
-                                    <option value="#292929">Black Suit</option>
-                                    <option value="#e8e0cf">White Suit</option>
-                                    <option value="#a53e57">Red Jacket</option>
-                                    <option value="#397b72">Casual</option>
+                                <label>CHARACTER NAME</label>
+                                <input id="characterName"
+                                       placeholder="Enter name"
+                                       maxlength="30"
+                                       required>
+                            </div>
+
+                            <div class="field">
+                                <label>CHARACTER AGE (24+)</label>
+                                <input id="age"
+                                       type="number"
+                                       min="24"
+                                       max="100"
+                                       placeholder="24"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <!-- PAGE 2 -->
+
+                        <div class="page" data-page="1">
+
+                            <div class="field">
+                                <label>UNIVERSITY ATTENDED</label>
+
+                                <select id="university" required>
+                                    <option value="">Select university</option>
+                                    <option>University of Miami</option>
+                                    <option>Florida State University</option>
+                                    <option>University of Florida</option>
+                                    <option>Florida International University</option>
+                                    <option>University of Central Florida</option>
+                                    <option>Harvard University</option>
+                                    <option>Yale University</option>
+                                    <option>Columbia University</option>
+                                    <option>New York University</option>
+                                    <option>Stanford University</option>
+                                    <option>Other</option>
                                 </select>
                             </div>
+
+                            <p style="font-size:8px;line-height:2.2;color:#d5b8cb;">
+                                Choose the university your character attended.
+                                Your education will become part of their profile.
+                            </p>
+
                         </div>
 
-                        <div class="preview">
-                            <canvas id="characterCanvas"
-                                    width="25"
-                                    height="30"></canvas>
+                        <!-- PAGE 3 -->
+
+                        <div class="page" data-page="2">
+
+                            <div class="appearance-layout">
+
+                                <div>
+                                    <div class="field">
+                                        <label>SKIN TONE</label>
+                                        <select id="skin">
+                                            <option value="#f1c49b">Light</option>
+                                            <option value="#d99b70">Medium</option>
+                                            <option value="#a96843">Tan</option>
+                                            <option value="#75442f">Dark</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>HAIRSTYLE</label>
+                                        <select id="hair">
+                                            <option value="short">Short</option>
+                                            <option value="long">Long</option>
+                                            <option value="buzz">Buzz Cut</option>
+                                            <option value="curly">Curly</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>OUTFIT</label>
+                                        <select id="outfit">
+                                            <option value="#263c68">Blue Suit</option>
+                                            <option value="#292929">Black Suit</option>
+                                            <option value="#e8e0cf">White Suit</option>
+                                            <option value="#a53e57">Red Jacket</option>
+                                            <option value="#397b72">Casual</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="preview">
+                                    <canvas id="characterCanvas"
+                                            width="25"
+                                            height="30"></canvas>
+                                </div>
+
+                            </div>
+
                         </div>
 
                     </div>
 
-                    <div class="save-actions">
-                        <button class="action-button" type="submit">
-                            SAVE CHARACTER
-                        </button>
+                    <footer class="editor-footer">
 
-                        <button class="delete-button"
-                                type="button"
-                                onclick="deleteSave()">
-                            DELETE SAVE
-                        </button>
-                    </div>
+                        <div class="navigation">
 
-                    <div id="message"></div>
+                            <button type="button"
+                                    class="action-button"
+                                    id="prevButton"
+                                    onclick="changePage(-1)">
+                                BACK
+                            </button>
+
+                            <button type="button"
+                                    class="action-button"
+                                    id="nextButton"
+                                    onclick="changePage(1)">
+                                NEXT
+                            </button>
+
+                            <button type="submit"
+                                    class="action-button"
+                                    id="saveButton"
+                                    hidden>
+                                SAVE CHARACTER
+                            </button>
+
+                        </div>
+
+                        <div class="page-indicator" id="pageIndicator">
+                            PAGE 1 / 3
+                        </div>
+
+                        <div id="message"></div>
+
+                        <div class="save-actions">
+                            <button type="button"
+                                    class="delete-button"
+                                    onclick="deleteSave()">
+                                DELETE SAVE
+                            </button>
+                        </div>
+
+                    </footer>
 
                 </form>
 
             </div>
-
         </div>
     </div>
-
 </section>
 
 <script>
 
-/* PIXEL SUNSET BACKGROUND */
+/* BACKGROUND */
 
 const canvas = document.getElementById("sunset");
 const ctx = canvas.getContext("2d");
 
-const W = 320;
-const H = 180;
-
-canvas.width = W;
-canvas.height = H;
+canvas.width = 320;
+canvas.height = 180;
 
 const colors = [
-    [91,35,112],
-    [133,43,132],
-    [180,53,140],
-    [221,69,137],
-    [244,91,123],
-    [255,119,109],
-    [255,150,91],
-    [255,183,91],
-    [255,211,112],
+    [91,35,112],[133,43,132],[180,53,140],
+    [221,69,137],[244,91,123],[255,119,109],
+    [255,150,91],[255,183,91],[255,211,112],
     [255,231,157]
 ];
 
 function getColor(t) {
     const scaled = t * (colors.length - 1);
     const i = Math.floor(scaled);
-    const blend = scaled - i;
-
+    const b = colors[Math.min(i+1,colors.length-1)];
     const a = colors[i];
-    const b = colors[Math.min(i + 1, colors.length - 1)];
-
-    return a.map((v, n) =>
-        Math.round(v + (b[n] - v) * blend)
-    );
+    const f = scaled-i;
+    return a.map((v,n)=>Math.round(v+(b[n]-v)*f));
 }
 
-for (let y = 0; y < H; y += 2) {
-    for (let x = 0; x < W; x += 2) {
-
+for(let y=0;y<180;y+=2){
+    for(let x=0;x<320;x+=2){
         const variation =
-            Math.sin(x * .17 + y * .11) * .012 +
-            Math.sin(x * .07 - y * .19) * .012;
-
-        const color = getColor(
-            Math.max(0, Math.min(1, y / H + variation))
-        );
-
-        ctx.fillStyle = `rgb(${color.join(",")})`;
-        ctx.fillRect(x, y, 2, 2);
+            Math.sin(x*.17+y*.11)*.012+
+            Math.sin(x*.07-y*.19)*.012;
+        ctx.fillStyle=`rgb(${getColor(Math.max(0,Math.min(1,y/180+variation))).join(",")})`;
+        ctx.fillRect(x,y,2,2);
     }
 }
 
-// Complete pixel sun
-
-ctx.fillStyle = "#fff0a6";
-
-for (let y = -23; y <= 23; y += 2) {
-    for (let x = -23; x <= 23; x += 2) {
-        if (x*x + y*y <= 23*23) {
-            ctx.fillRect(160 + x, 66 + y, 2, 2);
+ctx.fillStyle="#fff0a6";
+for(let y=-23;y<=23;y+=2){
+    for(let x=-23;x<=23;x+=2){
+        if(x*x+y*y<=23*23){
+            ctx.fillRect(160+x,66+y,2,2);
         }
     }
 }
 
-/* CHARACTER PREVIEW */
+/* SCREEN NAVIGATION */
 
-const avatar = document.getElementById("characterCanvas");
-const av = avatar.getContext("2d");
-
-function drawCharacter() {
-
-    av.clearRect(0, 0, 25, 30);
-
-    const skin = document.getElementById("skin").value;
-    const outfit = document.getElementById("outfit").value;
-    const hair = document.getElementById("hair").value;
-
-    const hairColors = "#38251e";
-
-    // Body
-    av.fillStyle = outfit;
-    av.fillRect(5, 18, 15, 12);
-    av.fillRect(3, 21, 3, 8);
-    av.fillRect(19, 21, 3, 8);
-
-    // Neck
-    av.fillStyle = skin;
-    av.fillRect(10, 15, 5, 5);
-
-    // Face
-    av.fillRect(6, 6, 13, 11);
-    av.fillRect(8, 4, 9, 14);
-
-    // Hair
-    av.fillStyle = hairColors;
-
-    if (hair === "long") {
-        av.fillRect(5, 5, 3, 15);
-        av.fillRect(17, 5, 3, 15);
-        av.fillRect(7, 3, 11, 4);
-    } else if (hair === "buzz") {
-        av.fillRect(7, 3, 11, 3);
-        av.fillRect(6, 5, 2, 3);
-        av.fillRect(17, 5, 2, 3);
-    } else if (hair === "curly") {
-        av.fillRect(5, 4, 4, 5);
-        av.fillRect(8, 2, 5, 5);
-        av.fillRect(13, 3, 5, 5);
-        av.fillRect(17, 5, 3, 4);
-    } else {
-        av.fillRect(7, 3, 11, 4);
-        av.fillRect(6, 5, 2, 3);
-    }
-
-    // Eyes
-    av.fillStyle = "#24172e";
-    av.fillRect(9, 10, 2, 2);
-    av.fillRect(15, 10, 2, 2);
-
-    // Mouth
-    av.fillRect(11, 15, 3, 1);
+function showScreen(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if(id==="saveScreen") renderSaves();
 }
 
-["skin", "hair", "outfit"].forEach(id => {
-    document.getElementById(id).addEventListener("change", drawCharacter);
+/* CHARACTER PREVIEW */
+
+const avatar=document.getElementById("characterCanvas");
+const av=avatar.getContext("2d");
+
+function drawCharacter(){
+
+    av.clearRect(0,0,25,30);
+
+    const skin=document.getElementById("skin").value;
+    const outfit=document.getElementById("outfit").value;
+    const hair=document.getElementById("hair").value;
+
+    av.fillStyle=outfit;
+    av.fillRect(5,18,15,12);
+    av.fillRect(3,21,3,8);
+    av.fillRect(19,21,3,8);
+
+    av.fillStyle=skin;
+    av.fillRect(10,15,5,5);
+    av.fillRect(6,6,13,11);
+    av.fillRect(8,4,9,14);
+
+    av.fillStyle="#38251e";
+
+    if(hair==="long"){
+        av.fillRect(5,5,3,15);
+        av.fillRect(17,5,3,15);
+        av.fillRect(7,3,11,4);
+    }else if(hair==="buzz"){
+        av.fillRect(7,3,11,3);
+        av.fillRect(6,5,2,3);
+        av.fillRect(17,5,2,3);
+    }else if(hair==="curly"){
+        av.fillRect(5,4,4,5);
+        av.fillRect(8,2,5,5);
+        av.fillRect(13,3,5,5);
+        av.fillRect(17,5,3,4);
+    }else{
+        av.fillRect(7,3,11,4);
+        av.fillRect(6,5,2,3);
+    }
+
+    av.fillStyle="#24172e";
+    av.fillRect(9,10,2,2);
+    av.fillRect(15,10,2,2);
+    av.fillRect(11,15,3,1);
+}
+
+["skin","hair","outfit"].forEach(id=>{
+    document.getElementById(id).addEventListener("change",drawCharacter);
 });
 
 drawCharacter();
 
 /* SAVE SYSTEM */
 
-const STORAGE_KEY = "miamiLaw86_saves";
+const STORAGE_KEY="miamiLaw86_saves";
 
-let saves = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+let saves=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
 
-if (!Array.isArray(saves) || saves.length !== 5) {
-    saves = Array(5).fill(null);
+if(!Array.isArray(saves)||saves.length!==5){
+    saves=Array(5).fill(null);
 }
 
-let selectedSlot = 0;
+let selectedSlot=0;
+let currentPage=0;
 
-function persist() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saves));
+function persist(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(saves));
 }
 
-function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
+function renderSaves(){
 
-    document.getElementById(id).classList.add("active");
+    const container=document.getElementById("saveSlots");
+    container.innerHTML="";
 
-    if (id === "saveScreen") {
-        renderSaves();
-    }
-}
+    saves.forEach((save,index)=>{
 
-function renderSaves() {
+        const button=document.createElement("button");
 
-    const container = document.getElementById("saveSlots");
-    container.innerHTML = "";
+        button.className="save-slot"+
+            (selectedSlot===index?" selected":"");
 
-    saves.forEach((save, index) => {
-
-        const button = document.createElement("button");
-        button.className = "save-slot" +
-            (selectedSlot === index ? " selected" : "");
-
-        button.innerHTML = `
-            SAVE SLOT 0${index + 1}
+        button.innerHTML=`
+            SAVE SLOT 0${index+1}
             <span class="slot-subtitle">
-                ${save ? escapeHTML(save.saveName) +
-                " | " + escapeHTML(save.characterName) : "EMPTY SLOT"}
+                ${save?escapeHTML(save.saveName)+" | "+escapeHTML(save.characterName):"EMPTY SLOT"}
             </span>
         `;
 
-        button.onclick = () => selectSlot(index);
-
+        button.onclick=()=>selectSlot(index);
         container.appendChild(button);
     });
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     })[char]);
 }
 
-function selectSlot(index) {
+function selectSlot(index){
 
-    selectedSlot = index;
+    selectedSlot=index;
+    const save=saves[index];
 
-    const save = saves[index];
+    document.getElementById("saveName").value=save?.saveName||"";
+    document.getElementById("characterName").value=save?.characterName||"";
+    document.getElementById("age").value=save?.age||"";
+    document.getElementById("university").value=save?.university||"";
+    document.getElementById("skin").value=save?.skin||"#f1c49b";
+    document.getElementById("hair").value=save?.hair||"short";
+    document.getElementById("outfit").value=save?.outfit||"#263c68";
 
-    document.getElementById("saveName").value =
-        save?.saveName || "";
-
-    document.getElementById("characterName").value =
-        save?.characterName || "";
-
-    document.getElementById("age").value =
-        save?.age || "";
-
-    document.getElementById("university").value =
-        save?.university || "";
-
-    document.getElementById("skin").value =
-        save?.skin || "#f1c49b";
-
-    document.getElementById("hair").value =
-        save?.hair || "short";
-
-    document.getElementById("outfit").value =
-        save?.outfit || "#263c68";
-
-    document.getElementById("message").textContent = "";
-
+    currentPage=0;
+    showPage();
     renderSaves();
     drawCharacter();
+
+    document.getElementById("message").textContent="";
+}
+
+/* PAGE NAVIGATION */
+
+function showPage(){
+
+    document.querySelectorAll(".page").forEach((page,index)=>{
+        page.classList.toggle("active",index===currentPage);
+    });
+
+    document.getElementById("prevButton").style.visibility=
+        currentPage===0?"hidden":"visible";
+
+    document.getElementById("nextButton").hidden=currentPage===2;
+    document.getElementById("saveButton").hidden=currentPage!==2;
+
+    document.getElementById("pageIndicator").textContent=
+        `PAGE ${currentPage+1} / 3`;
+
+    document.getElementById("message").textContent="";
+
+    document.querySelector(".page-content").scrollTop=0;
+}
+
+function validatePage(){
+
+    const fields=[
+        ["saveName","characterName","age"],
+        ["university"],
+        ["skin","hair","outfit"]
+    ];
+
+    for(const id of fields[currentPage]){
+        const field=document.getElementById(id);
+
+        if(!field.checkValidity()){
+            field.reportValidity();
+            return false;
+        }
+    }
+
+    if(currentPage===0){
+        const age=Number(document.getElementById("age").value);
+        if(!Number.isInteger(age)||age<24||age>100){
+            document.getElementById("age").reportValidity();
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function changePage(direction){
+
+    if(direction>0&&!validatePage())return;
+
+    currentPage=Math.max(0,Math.min(2,currentPage+direction));
+    showPage();
 }
 
 /* SAVE CHARACTER */
 
-document.getElementById("characterForm")
-.addEventListener("submit", function(event) {
+document.getElementById("characterForm").addEventListener("submit",event=>{
 
     event.preventDefault();
 
-    const age = Number(document.getElementById("age").value);
+    if(currentPage!==2||!validatePage())return;
 
-    if (age < 24 || age > 100 || !Number.isInteger(age)) {
-        document.getElementById("message").textContent =
-            "CHARACTER MUST BE AT LEAST 24 YEARS OLD.";
-        return;
-    }
-
-    const character = {
-        saveName: document.getElementById("saveName").value.trim(),
-        characterName: document.getElementById("characterName").value.trim(),
-        age: age,
-        university: document.getElementById("university").value,
-        skin: document.getElementById("skin").value,
-        hair: document.getElementById("hair").value,
-        outfit: document.getElementById("outfit").value
+    const character={
+        saveName:document.getElementById("saveName").value.trim(),
+        characterName:document.getElementById("characterName").value.trim(),
+        age:Number(document.getElementById("age").value),
+        university:document.getElementById("university").value,
+        skin:document.getElementById("skin").value,
+        hair:document.getElementById("hair").value,
+        outfit:document.getElementById("outfit").value
     };
 
-    if (!character.saveName || !character.characterName ||
-        !character.university) {
-        document.getElementById("message").textContent =
-            "COMPLETE ALL REQUIRED FIELDS.";
+    if(!character.saveName||!character.characterName){
+        document.getElementById("message").textContent="COMPLETE ALL FIELDS.";
         return;
     }
 
-    saves[selectedSlot] = character;
+    saves[selectedSlot]=character;
     persist();
     renderSaves();
 
-    document.getElementById("message").textContent =
-        "CHARACTER SAVED SUCCESSFULLY.";
+    document.getElementById("message").textContent="CHARACTER SAVED SUCCESSFULLY.";
 });
 
 /* DELETE SAVE */
 
-function deleteSave() {
+function deleteSave(){
 
-    if (!saves[selectedSlot]) {
-        document.getElementById("message").textContent =
-            "THIS SAVE SLOT IS ALREADY EMPTY.";
+    if(!saves[selectedSlot]){
+        document.getElementById("message").textContent="SLOT IS EMPTY.";
         return;
     }
 
-    if (!confirm("DELETE THIS CHARACTER AND SAVE FILE?")) return;
+    if(!confirm("DELETE THIS SAVE FILE?"))return;
 
-    saves[selectedSlot] = null;
+    saves[selectedSlot]=null;
     persist();
     selectSlot(selectedSlot);
-
-    document.getElementById("message").textContent =
-        "SAVE DELETED.";
+    document.getElementById("message").textContent="SAVE DELETED.";
 }
 
 selectSlot(0);
